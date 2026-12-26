@@ -3,57 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bartłomiej Nawara, Senior AI Engineer</title>
+<title>Bartłomiej Nawara, PhD. Senior AI Engineer</title>
 <meta name="description" content="Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.">
-<meta property="og:title" content="Bartłomiej Nawara, Senior AI Engineer">
+<meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
 <meta property="og:description" content="LLM agents, RAG and text-to-SQL on AWS. I test where they break.">
-<meta property="og:image" content="https://th00masml.github.io/assets/avatar.png">
+<meta property="og:image" content="https://th00masml.github.io/assets/panel.jpg">
 <link rel="icon" href="assets/avatar.png">
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio -->
+<!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio. Panel photo: Unsplash. -->
 <header id="profile">
-  <img id="profile_img" src="assets/avatar.png" alt="Bartłomiej Nawara" width="150" height="150">
-  <h1>Bartłomiej Nawara</h1>
-  <p id="userbio">Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.</p>
-  <p>Poland, remote</p>
-  <nav>
-    <a href="https://github.com/th00masml">GitHub</a>
-    <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a>
-    <a href="mailto:barteknawara@gmail.com">Email</a>
-  </nav>
+  <div>
+    <h1>Bartłomiej Nawara, PhD</h1>
+    <p class="role">Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.</p>
+    <p class="mono">Remote from Poland</p>
+    <nav>
+      <a href="https://github.com/th00masml">GitHub</a>
+      <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a>
+      <a href="mailto:barteknawara@gmail.com">Email</a>
+    </nav>
+  </div>
 </header>
-<main id="display">
+<main>
   <h2>Work.</h2>
   <div class="projects">
-    <a href="https://github.com/th00masml/agent-reliability-guards">
-      <h3>agent-reliability-guards</h3>
-      <p>An agent says "done" and the calendar is wrong. 200 of 200 runs without a guard, 50 of 200 with one.</p>
-      <span>agents</span>
-    </a>
-    <a href="https://github.com/th00masml/rag-claim-gate">
-      <h3>rag-claim-gate</h3>
-      <p>Checks a RAG answer against its own sources before the user sees it. No LLM calls in the core.</p>
-      <span>RAG</span>
-    </a>
-    <a href="https://github.com/th00masml/cause-of-death-coding">
-      <h3>cause-of-death-coding</h3>
-      <p>Old death records, fuzzy dictionary vs LLMs. The dictionary is hard to beat on familiar terms.</p>
-      <span>benchmark</span>
-    </a>
-    <a href="https://github.com/th00masml/yadav-husain-dependency-length">
-      <h3>yadav-husain-dependency-length</h3>
-      <p>Replication on 26 treebanks. How hard the baseline is decides which way the comparison goes.</p>
-      <span>research</span>
-    </a>
+    <a href="https://github.com/th00masml/agent-reliability-guards"><img src="assets/agent-reliability-guards-dark.svg" width="416" height="250" alt="agent-reliability-guards. The agent said it was done. False success in 200 of 200 runs without a guard, 50 of 200 with one."></a>
+    <a href="https://github.com/th00masml/rag-claim-gate"><img src="assets/rag-claim-gate-dark.svg" width="416" height="250" alt="rag-claim-gate. Checks a RAG answer against its own sources. Flags 1000.51 when the source says 1000.50."></a>
+    <a href="https://github.com/th00masml/cause-of-death-coding"><img src="assets/cause-of-death-coding-dark.svg" width="416" height="250" alt="cause-of-death-coding. A dictionary beat the LLM on 300 records, 0.707 against 0.667."></a>
+    <a href="https://github.com/th00masml/yadav-husain-dependency-length"><img src="assets/yadav-husain-dependency-length-dark.svg" width="416" height="250" alt="yadav-husain-dependency-length. Two measures disagree in 26 of 26 treebanks on a weak baseline, 6 of 26 on a strong one."></a>
   </div>
   <h2>About.</h2>
   <div class="about">
     <p>I build LLM systems for companies, and most of my time goes into finding out where they're wrong.</p>
     <p>Eight years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it's agents and text-to-SQL on AWS for a manufacturer.</p>
     <p>Most of what I build belongs to clients, so it isn't here. What is here is side work, usually something I wanted to check and couldn't check at work. When a result came out negative, I left it in.</p>
-    <p class="stack">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI. Langfuse for traces.</p>
+    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
   </div>
 </main>
 </body>
