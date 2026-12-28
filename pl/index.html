@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartłomiej Nawara, PhD. Senior AI Engineer</title>
-<meta name="claude:search" content="Portfolio i strona kontaktowa inżyniera AI. Otwiera ją mała gra: znajdź błędną liczbę w odpowiedzi AI. Dalej usługi, sześć projektów z wynikami, doświadczenie i kontakt.">
-<meta name="description" content="Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi. Agenci, RAG i text-to-SQL. Dziesięć lat w komercyjnym ML, zdalnie z Polski.">
+<meta name="description" content="Senior AI Engineer. Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.">
 <meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
-<meta property="og:description" content="Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi.">
+<meta property="og:description" content="Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.">
 <meta property="og:image" content="https://th00masml.github.io/assets/share.png">
 <meta property="og:url" content="https://th00masml.github.io/pl/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,209 +17,105 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<a class="skip" href="#work">Przejdź do projektów</a>
-
-<div class="hero">
-  <header class="wrap top">
-    <a class="name" href="index.html">Bartłomiej Nawara, PhD</a>
-    <nav aria-label="Główna">
-      <a href="#help">Usługi</a>
-      <a href="#work">Projekty</a>
-      <a href="#experience">Doświadczenie</a>
-      <a href="#contact">Kontakt</a>
-      <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
-    </nav>
-  </header>
-
-  <main class="wrap opening">
-    <div class="pitch">
-      <h1>Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi.</h1>
-      <p>Spróbuj sam. Jeden szczegół w tej odpowiedzi AI nie zgadza się z fakturą. Kliknij go.</p>
+<!-- Photo: Unsplash. -->
+<header class="top">
+  <div class="intro">
+    <p class="bar"><span>Bartłomiej Nawara, PhD</span> <a href="../index.html" hreflang="en" lang="en">English</a></p>
+    <div>
+      <h1>Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.</h1>
+      <p>Senior AI Engineer, zdalnie z Polski. Agenci, RAG i text-to-SQL.</p>
+      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a> <a href="https://github.com/th00masml">GitHub</a></p>
     </div>
-
-    <section class="demo" id="demo" aria-label="Znajdź błędny szczegół">
-      <div class="sheet source">
-        <h2>Faktura</h2>
-        <dl>
-          <div data-row="no"><dt>Numer</dt><dd>FV-2026-0418</dd></div>
-          <div data-row="who"><dt>Dostawca</dt><dd>Dolina Paper</dd></div>
-          <div data-row="issued"><dt>Data wystawienia</dt><dd>14.04.2026</dd></div>
-          <div data-row="net"><dt>Kwota netto</dt><dd>1000,50 EUR</dd></div>
-          <div data-row="vat"><dt>VAT 23%</dt><dd>230,12 EUR</dd></div>
-          <div data-row="total"><dt>Razem do zapłaty</dt><dd>1230,62 EUR</dd></div>
-          <div data-row="due"><dt>Termin płatności</dt><dd>14.05.2026</dd></div>
-        </dl>
-      </div>
-      <div class="sheet answer">
-        <h2>Odpowiedź AI</h2>
-        <p class="said">Faktura <button data-fact="no">FV-2026-0418</button> od dostawcy <button data-fact="who">Dolina Paper</button>, data wystawienia <button data-fact="issued">14.04.2026</button>. Kwota netto to <button data-fact="net">1000,51 EUR</button>. VAT 23% to <button data-fact="vat">230,12 EUR</button>. Razem do zapłaty jest <button data-fact="total">1230,62 EUR</button>. Termin płatności to <button data-fact="due">14.05.2026</button>.</p>
-        <p class="note" id="note" role="status"
-          data-ok="To się zgadza z fakturą. Szukaj dalej."
-          data-found="Znalezione w %s s. Na fakturze jest 1000,50."
-          data-shown="Tu jest błąd. Na fakturze jest 1000,50."></p>
-        <button class="plain" id="show">Pokaż błąd</button>
-        <div class="after" id="after" hidden>
-          <p>Mój otwarty weryfikator oznacza tę odpowiedź jako <strong>UNSUPPORTED_CLAIM</strong>, zanim zobaczy ją użytkownik. Poniżej działa jego kontrola liczb. Spróbuj przemycić błędną liczbę.</p>
-          <label for="try">Zmień odpowiedź</label>
-          <textarea id="try" rows="3" spellcheck="false">Kwota netto to 1 000,50 EUR, a termin płatności to 2026-05-14.</textarea>
-          <p class="verdict" id="verdict" role="status"
-            data-pass="Każda liczba jest na fakturze."
-            data-fail="Nie ma na fakturze:"
-            data-none="Brak liczb do sprawdzenia."></p>
-          <p class="small">Sprawdza, czy liczba jest w źródle, a nie czy trafiła we właściwe miejsce. Pełna wersja sprawdza więcej: <a href="https://github.com/th00masml/rag-claim-gate">rag-claim-gate</a>.</p>
-        </div>
-      </div>
-    </section>
-    <p class="small sample">Faktura i dostawca są zmyślone.</p>
-  </main>
-</div>
-
-<section class="wrap help" id="help">
-  <h2>Kiedy do mnie napisać</h2>
-  <div class="cases">
-    <article>
-      <h3>„Brzmi dobrze, ale liczby się nie zgadzają”.</h3>
-      <p>Buduję zestaw testów z Twoich prawdziwych przypadków, znajduję źródło błędnych odpowiedzi i dodaję kontrole, które zatrzymują je przed użytkownikiem.</p>
-    </article>
-    <article>
-      <h3>„Na odpowiedź czeka się pół minuty”.</h3>
-      <p>Mierzę całą drogę, od kliknięcia do odpowiedzi, i wycinam to, co zabiera najwięcej czasu. Jedna funkcja przyspieszyła z 30 do 4 sekund.</p>
-      <div class="bars" aria-hidden="true">
-        <div><span>Przed</span><i style="--w:100%"></i><b>30 s</b></div>
-        <div class="good"><span>Po</span><i style="--w:13.3%"></i><b>4 s</b></div>
-      </div>
-    </article>
-    <article>
-      <h3>„Agent twierdzi, że zrobił. Nie zrobił”.</h3>
-      <p>System sprawdza, co naprawdę zostało zapisane, zamiast wierzyć raportowi agenta. Cicha awaria staje się widoczna.</p>
-    </article>
   </div>
+  <div class="photo"></div>
+</header>
 
-  <div class="how">
-    <h3>Jak pracuję</h3>
-    <ul>
-      <li>Najpierw powstaje najmniejsza rzecz, której może użyć prawdziwy użytkownik.</li>
-      <li>Testy są wcześniej niż wymyślny prompt.</li>
-      <li>Jeśli słownik wygrywa z LLM, wdrażam słownik.</li>
-      <li>Każde wdrożenie da się wyłączyć.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Projekty, które możesz sprawdzić</h2>
-      <p>Praca dla klientów zostaje u klientów. Te sześć projektów jest moich, z publicznym kodem i wynikami. Jeśli coś nie zadziałało, jest to napisane.</p>
+<main>
+  <section>
+    <h2>Praca</h2>
+    <div class="text">
+      <p>Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.</p>
+      <p>Skłonić model do odpowiedzi jest łatwo. Żeby pokazać go klientowi, trzeba mieć testy z prawdziwych przypadków i wgląd w to, co naprawdę stało się na produkcji. Tę drugą połowę lubię najbardziej.</p>
+      <ul>
+        <li>Najpierw powstaje najmniejsza rzecz, której może dotknąć prawdziwy użytkownik.</li>
+        <li>Najpierw testy, dopiero potem sprytny prompt.</li>
+        <li>Jeśli słownik wygrywa z LLM, na produkcję idzie słownik.</li>
+        <li>Czas odpowiedzi mierzę od początku do końca. Jedna funkcja zeszła tak z trzydziestu sekund do czterech.</li>
+        <li>Każde wydanie da się wyłączyć.</li>
+      </ul>
+      <p>Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI. Do śledzenia wywołań Langfuse.</p>
     </div>
+  </section>
 
-    <article class="project">
-      <div>
-        <h3><a href="https://github.com/th00masml/agent-reliability-guards">Wykrywanie agentów, które zgłaszają fałszywy sukces</a></h3>
-        <p>Usługa kalendarza zmienia się bez ostrzeżenia. Agent tworzy spotkanie bez zaproszonych i mówi, że gotowe. Dodałem kontrolę, która odczytuje zapisany rekord i porównuje.</p>
-      </div>
-      <div class="result">
-        <p>Fałszywy sukces na 200 uruchomień</p>
-        <div class="bars">
-          <div><span>Bez kontroli</span><i style="--w:100%"></i><b>200</b></div>
-          <div class="good"><span>Z kontrolą</span><i style="--w:25%"></i><b>50</b></div>
-        </div>
-        <p class="limit">Wykrywa trzy z czterech badanych zmian. Zgłasza awarię, ale jej nie naprawia.</p>
-      </div>
-    </article>
+  <section>
+    <h2>Projekty własne</h2>
+    <div class="text">
+      <p>Większość tego, co buduję, należy do klientów, więc jej tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.</p>
+    </div>
+  </section>
 
-    <article class="project">
-      <div>
-        <h3><a href="https://github.com/th00masml/rag-claim-gate">Sprawdzanie odpowiedzi z jej własnymi źródłami</a></h3>
-        <p>Odpowiedź z przypisem też może być błędna. Ta biblioteka w Pythonie porównuje każdą liczbę, datę i kod ze źródłem oraz wykrywa mieszanie dwóch wersji dokumentu. Jej rdzeń nie wywołuje LLM.</p>
-      </div>
-      <div class="result">
-        <p>Czas sprawdzenia jednej odpowiedzi</p>
-        <p class="figure">poniżej 0,2 ms</p>
-        <p class="limit">95. percentyl na 60 syntetycznych przypadkach, wszystkie ocenione poprawnie. Bez pomiaru na ruchu produkcyjnym.</p>
-      </div>
-    </article>
+  <article class="lead">
+    <div class="text">
+      <h3><a href="https://github.com/th00masml/agent-reliability-guards">Agent powiedział, że gotowe</a></h3>
+      <p>API kalendarza zmienia się bez ostrzeżenia i nadal odpowiada OK. Agent melduje, że spotkanie jest umówione, a nikt nie został zaproszony. Między agentem a API postawiłem kontrolę, która odczytuje zapisane wydarzenie i porównuje je z poleceniem.</p>
+      <p>Zmienionej wartości domyślnej nie widzi, bo zapisane wydarzenie zgadza się z wywołaniem. Poza tym tylko zgłasza błąd. Nie naprawia go.</p>
+    </div>
+    <table>
+      <caption>Fałszywe „gotowe” na 50 uruchomień</caption>
+      <thead><tr><th scope="col">Co się zmieniło</th><th scope="col">Bez kontroli</th><th scope="col">Z kontrolą</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nazwa pola</th><td class="bad">50</td><td>0</td></tr>
+        <tr><th scope="row">Typ pola</th><td class="bad">50</td><td>0</td></tr>
+        <tr><th scope="row">Znaczenie godziny startu</th><td class="bad">50</td><td>0</td></tr>
+        <tr><th scope="row">Wartość domyślna</th><td class="bad">50</td><td class="bad">50</td></tr>
+      </tbody>
+    </table>
+  </article>
 
-    <article class="project">
-      <div>
-        <h3><a href="https://github.com/th00masml/cause-of-death-coding">Kiedy w ogóle używać LLM</a></h3>
-        <p>Stare akta zgonów trzeba było przypisać do kategorii medycznych. Zwykły słownik wypadł ogólnie nie gorzej niż czołowy LLM, za to LLM wygrał na nieznanych terminach. Dostał więc tylko je. <a href="https://doi.org/10.5281/zenodo.24834490">Przeczytaj preprint</a></p>
-      </div>
-      <div class="result">
-        <p>Trafność na 300 rekordach</p>
-        <div class="bars">
-          <div><span>Sam LLM</span><i style="--w:66.7%"></i><b>66,7%</b></div>
-          <div><span>Słownik</span><i style="--w:70.7%"></i><b>70,7%</b></div>
-          <div class="good"><span>Razem</span><i style="--w:75%"></i><b>75%</b></div>
-        </div>
-        <p class="limit">Zysk pochodzi z 33 nieznanych terminów, więc wymaga większego testu.</p>
-      </div>
-    </article>
+  <article class="lead">
+    <div class="text">
+      <h3><a href="https://github.com/th00masml/rag-claim-gate">Jedna cyfra obok, a przypis się zgadza</a></h3>
+      <p>Odpowiedź może powołać się na właściwy raport i podać złą liczbę. Ta biblioteka porównuje liczby, daty i kody z odpowiedzi ze źródłami, zanim zobaczy je użytkownik. Rdzeń nie wywołuje LLM. Na razie zmierzona tylko na 60 syntetycznych przypadkach.</p>
+    </div>
+    <div class="check">
+      <p>Źródło<br><b id="source">Przychód na dzień 2025-12-31 to 1000,50.</b></p>
+      <label for="answer">Odpowiedź (możesz ją zmienić)</label>
+      <input id="answer" autocomplete="off" value="Przychód na dzień 31.12.2025 to 1000,51.">
+      <p id="verdict" role="status" data-pass="Wszystkie liczby są w źródle." data-fail="Nie ma w źródle:" data-none="Brak liczb do sprawdzenia."></p>
+    </div>
+  </article>
 
-    <article class="project">
-      <div>
-        <h3><a href="https://github.com/th00masml/record-linkage-commercial">Ta sama osoba w dwóch rejestrach</a></h3>
-        <p>Czy LLM lepiej niż ręcznie napisana reguła dopasuje osoby w spisach ludności? Próg ustaliłem przed testem. LLM go nie osiągnął, więc dla czystych, uporządkowanych danych odpowiedź brzmi: użyj reguły.</p>
-      </div>
-      <div class="result">
-        <p>Jakość dopasowania (AUC) na 200 parach</p>
-        <div class="bars">
-          <div><span>LLM</span><i style="--w:81.6%"></i><b>0,816</b></div>
-          <div class="good"><span>Reguła</span><i style="--w:90.5%"></i><b>0,905</b></div>
-        </div>
-        <p class="limit">W późniejszym teście na 400 czystszych parach LLM zremisował.</p>
-      </div>
-    </article>
+  <ul class="rest">
+    <li>
+      <h3><a href="https://github.com/th00masml/cause-of-death-coding">Słownik wygrał z LLM</a></h3>
+      <p>Stare akta zgonów przypisane do rozdziałów ICD. Słownik 0,707, LLM 0,667, przy czym część różnicy wynikała z mojej listy etykiet. LLM wygrywa tylko na nieznanych terminach. Kiedy dostał tylko je, wyszło 0,750. <a href="https://doi.org/10.5281/zenodo.24834490">Preprint</a></p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/th00masml/yadav-husain-dependency-length">Zwycięzcę wybiera punkt odniesienia</a></h3>
+      <p>Opublikowany wynik z językoznawstwa, powtórzony na 26 korpusach. Przy słabym punkcie odniesienia dwie miary przeczą sobie we wszystkich 26, przy mocnym w 6.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/th00masml/record-linkage-commercial">To samo nazwisko, inna osoba</a></h3>
+      <p>Dopasowywanie osób w islandzkich spisach ludności. Ręcznie napisana reguła 0,905 AUC, LLM 0,816. Na późniejszym, czystszym zbiorze był remis. Na czystych, uporządkowanych polach wystarczy reguła.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/th00masml/copyguard">Almeida, nie Almelda</a></h3>
+      <p>Kiedy model przepisuje pole z dokumentu, może użyć tylko tekstu, który w nim jest. W 2901 wynikach niczego nie zmyślił. Większość zatrzymanych błędów wróciła jako niewłaściwy fragment dokumentu.</p>
+    </li>
+    <li>
+      <h3><a href="https://th00masml.github.io/knowledge-map/">Mapa wiedzy</a></h3>
+      <p>Wklejasz repozytorium albo błąd i dostajesz mapę: co znaleziono i co z tym zrobić. Działa w przeglądarce, na stałych regułach, bez AI. <a href="https://github.com/th00masml/knowledge-map">Kod</a></p>
+    </li>
+  </ul>
 
-    <article class="project">
-      <div>
-        <h3><a href="https://github.com/th00masml/copyguard">Koniec ze zmyślonymi wartościami</a></h3>
-        <p>Kiedy model przepisuje nazwisko albo kwotę z dokumentu, może zmienić literę. CopyGuard już w trakcie pisania ogranicza go do tekstu, który jest w dokumencie.</p>
-      </div>
-      <div class="result">
-        <p>Wartości spoza dokumentu</p>
-        <p class="figure">0 z 2901</p>
-        <p class="limit">Zatrzymuje zmyślanie, nie każdy błąd. Model nadal może przepisać niewłaściwy fragment.</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div>
-        <h3><a href="https://th00masml.github.io/knowledge-map/">Mapa wiedzy dla programistów</a></h3>
-        <p>Wklej repozytorium, błąd albo kod. Dostaniesz mapę: co jest nie tak, co z tym zrobić i gdzie doczytać. Działa w przeglądarce, bez konta. <a href="https://github.com/th00masml/knowledge-map">Zobacz kod</a></p>
-      </div>
-      <div class="result">
-        <a href="https://th00masml.github.io/knowledge-map/"><img src="../assets/knowledge-map.png" alt="Narzędzie prowadzi od problemu w kodzie do jego poprawki" loading="lazy"></a>
-      </div>
-    </article>
-
-    <p class="more"><a href="https://github.com/th00masml?tab=repositories">Zobacz wszystkie repozytoria na GitHubie</a></p>
-  </div>
-</section>
-
-<section class="wrap experience" id="experience">
-  <h2>Dziesięć lat w komercyjnym ML</h2>
-  <ol>
-    <li><h3>Teraz: produkcja</h3><p>Agenci AI i text-to-SQL na AWS: pytania do danych firmy zadawane zwykłym językiem.</p></li>
-    <li><h3>Wcześniej: konsulting</h3><p>Blisko trzydzieści projektów dla klientów.</p></li>
-    <li><h3>Na początku: bankowość</h3><p>Modele językowe na dokumentach finansowych, kiedy BERT był nowością.</p></li>
-  </ol>
-  <p class="tools">Mam doktorat. Pracuję w Pythonie, LangGraph, FastAPI, AWS Bedrock i Azure OpenAI, a działanie systemów śledzę w Langfuse.</p>
-</section>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <h2>Przyślij mi jedną błędną odpowiedź</h2>
-    <p>Napisz, co robi Twój system, co odpowiedział i co powinien był odpowiedzieć. Pomiń wszystko, co poufne.</p>
-    <p class="mail"><a href="mailto:barteknawara@gmail.com?subject=Jedna%20b%C5%82%C4%99dna%20odpowied%C5%BA&amp;body=Co%20robi%20system%3A%0A%0ACo%20odpowiedzia%C5%82%3A%0A%0ACo%20powinien%20by%C5%82%20odpowiedzie%C4%87%3A%0A">barteknawara@gmail.com</a></p>
-    <ul>
-      <li><a href="card.html">Wizytówka</a></li>
-      <li><a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a></li>
-      <li><a href="https://github.com/th00masml">GitHub</a></li>
-    </ul>
-    <p class="small">Bartłomiej Nawara. Zdalnie z Polski.</p>
-  </div>
-</footer>
-<script src="../demo.js"></script>
+  <section class="contact">
+    <h2>Kontakt</h2>
+    <div class="text">
+      <p>Jeśli Twój system LLM działa wolno albo podaje błędne odpowiedzi, napisz do mnie.</p>
+      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="card.html">Wizytówka</a></p>
+    </div>
+  </section>
+</main>
+<script src="../check.js"></script>
 </body>
 </html>
