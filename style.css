@@ -31,6 +31,16 @@ section { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 
 .text li { padding-left: 4px; margin-bottom: 5px; }
 .text li::marker { color: var(--rust); }
 
+.text h3 { font-size: 21px; }
+.text h3 + p { margin-top: 6px; }
+.text p + h3 { margin-top: 32px; }
+.lead .text h3 { font-size: 25px; }
+.lead .text h3 + p { margin-top: 14px; }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0 20px; padding-bottom: 10px; }
+dt { color: var(--soft); font-variant-numeric: tabular-nums; }
+dd { margin: 0; }
+
 .lead { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr); gap: 28px 56px; align-items: start; margin: 60px 0 0 230px; }
 table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--soft); padding-bottom: 8px; }
@@ -69,6 +79,7 @@ td, thead th + th { text-align: right; padding-left: 14px; }
   .intro { gap: 36px; padding: 18px var(--pad) 0; }
   section { grid-template-columns: minmax(0, 1fr); padding-top: 60px; }
   .lead, .rest { margin-left: 0; }
+  dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 @page { size: 85mm 55mm; margin: 0; }
 @media print {
