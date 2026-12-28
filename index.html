@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://th00masml.github.io/">
 <link rel="icon" href="assets/avatar.png">
-<link rel="stylesheet" href="index.css?v=2">
+<link rel="stylesheet" href="index.css?v=3">
 </head>
 <body>
 <!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio. Panel photo: Unsplash. -->
@@ -47,7 +47,7 @@
     </div>
     <div>
       <h3>Side work</h3>
-      <p>Client code stays with clients. Below is what I wanted to check and couldn't check at work. When a result came out negative, I left it in.</p>
+      <p>Client code stays with clients. Below is what I wanted to check and couldn’t check at work. When a result came out negative, I left it in.</p>
     </div>
   </div>
   <p class="mono stack">Python, LangGraph, LangChain, LlamaIndex, FastAPI, SQL, AWS Bedrock, Azure OpenAI, MCP, pgvector, Qdrant, Pinecone, Langfuse, LangSmith, Docker, Kubernetes</p>
@@ -59,14 +59,15 @@
     <a href="https://github.com/th00masml/yadav-husain-dependency-length"><img src="assets/yadav-husain-dependency-length-dark.svg" width="416" height="250" alt="yadav-husain-dependency-length. Two measures disagree in 26 of 26 treebanks on a weak baseline, 6 of 26 on a strong one."></a>
   </div>
   <h2>For clients.</h2>
+  <p class="lead">Close to thirty client projects so far. Here are four.</p>
   <div class="clients">
     <div>
       <h3>Text-to-SQL for a manufacturer</h3>
-      <p>An agent on AWS that answers questions from manufacturing data. I built the first working version alone, and the client now presents it on its internal calls. I picked the production setup by measuring accuracy, latency and cost across open models.</p>
+      <p>An agent on AWS that answers questions from manufacturing data. I built the first working version alone. The client now presents it internally.</p>
     </div>
     <div>
       <h3>Tickets filed by an agent</h3>
-      <p>A LangGraph agent that submits tickets into a live company ServiceNow. It checks the form, works out which fields depend on which, and matches each answer to the right one.</p>
+      <p>It submits tickets into a live company ServiceNow: checks the form, works out which fields depend on which, and fills in the right ones.</p>
     </div>
     <div>
       <h3>Odd entries in SAP</h3>
@@ -78,78 +79,130 @@
     </div>
   </div>
   <h2>How I work.</h2>
-  <div class="about">
-    <dl>
-      <div><dt>First</dt><dd>I check whether you need an LLM at all, and which kind: search over documents, an agent, or a tuned model. We agree what counts as a good answer before anything gets built.</dd></div>
-      <div><dt>Tests</dt><dd>I build a test set from real cases. From then on every change has a number next to it.</dd></div>
-      <div><dt>First version</dt><dd>The smallest thing a real user can touch. It shows early whether the idea works.</dd></div>
-      <div><dt>Choice</dt><dd>I compare models on accuracy, response time and cost. If a dictionary beats the LLM, the dictionary ships. One feature went from thirty seconds to four.</dd></div>
-      <div><dt>Production</dt><dd>Traces of every call, versioned prompts, automatic tests. Every release has an off switch.</dd></div>
-    </dl>
-    <p>A project usually takes two to four weeks. You get a fixed quote after one call, before I start.</p>
+  <p class="lead">A project usually takes two to four weeks. You get a fixed quote after one call, before I start.</p>
+  <div class="clients">
+    <div>
+      <h3>Do you need an LLM?</h3>
+      <p>I check that first, and which kind. We agree what counts as a good answer before anything gets built.</p>
+    </div>
+    <div>
+      <h3>A test set</h3>
+      <p>Built from real cases. From then on every change has a number next to it.</p>
+    </div>
+    <div>
+      <h3>The smallest version</h3>
+      <p>The first thing a real user can touch. It shows early whether the idea works.</p>
+    </div>
+    <div>
+      <h3>A fair comparison</h3>
+      <p>Models compared on accuracy, response time and cost. If a dictionary beats the LLM, the dictionary ships.</p>
+    </div>
+    <div>
+      <h3>Speed</h3>
+      <p>Response time is measured end to end. I got one feature from thirty seconds down to four that way.</p>
+    </div>
+    <div>
+      <h3>Production</h3>
+      <p>Traces of every call, versioned prompts, automatic tests. Every release has an off switch.</p>
+    </div>
   </div>
   <h2>Rare skills.</h2>
   <div class="clients">
     <div>
       <h3>Catching a model that guesses</h3>
-      <p>A model's own token probabilities show where it is unsure. I used them to detect hallucinations in a production system, then fine-tuned the model on the cases it got wrong.</p>
+      <p>Token probabilities show where a model is unsure. I used them to detect hallucinations in production, then fine-tuned on the cases it got wrong.</p>
     </div>
     <div>
       <h3>Blocking errors while it writes</h3>
-      <p>I can limit what a model is able to output. In <a href="https://github.com/th00masml/copyguard">CopyGuard</a> a field copied from a document can only contain text that is in the document. It can still pick the wrong passage, so I test for that too.</p>
+      <p>In <a href="https://github.com/th00masml/copyguard">CopyGuard</a> a copied field can only contain text that is in the document. It can still pick the wrong passage, so I test for that too.</p>
     </div>
     <div>
       <h3>Formal logic</h3>
-      <p>I studied non-classical logics and use them on models. Where a rule can be written down exactly, a solver (Z3) checks the output instead of another LLM.</p>
+      <p>I studied non-classical logics. Where a rule can be written down exactly, a solver (Z3) checks the output instead of another LLM.</p>
     </div>
     <div>
       <h3>Models on your own hardware</h3>
-      <p>Open models such as Qwen, Llama and Mistral: fine-tuning with LoRA and QLoRA, quantization, running on a single GPU. Useful when data can't leave the company.</p>
+      <p>Qwen, Llama, Mistral: fine-tuned, quantized, running on a single GPU. Useful when data can’t leave the company.</p>
     </div>
     <div>
       <h3>EU rules, read by an engineer</h3>
-      <p>I've advised clients on the EU AI Act. For the Cyber Resilience Act I turned Annexes I and II into a machine-readable catalogue for automated checks.</p>
+      <p>I’ve advised clients on the EU AI Act, and turned two annexes of the Cyber Resilience Act into a catalogue for automated checks.</p>
     </div>
     <div>
       <h3>Agents inside company systems</h3>
-      <p>MCP servers and clients that give agents one standard way into internal tools, APIs and data. Search that combines meaning, keywords and links between documents.</p>
+      <p>MCP servers that give agents one standard way into internal tools and data. Search by meaning, keywords and links between documents.</p>
     </div>
   </div>
   <h2>Experience.</h2>
-  <div class="about">
-    <dl>
-      <div><dt>2026, now</dt><dd><b>Senior GenAI Engineer</b>, for a manufacturer. The AI layer of a new platform on AWS, in a team of eight.</dd></div>
-      <div><dt>2023–2026</dt><dd><b>Onwelo</b>. Tech lead and AI architect on close to thirty projects, from the first client conversation to production. I also mentored ML engineers.</dd></div>
-      <div><dt>2022–2023</dt><dd><b>Capgemini</b>. NLP and data engineering on Azure.</dd></div>
-      <div><dt>2019–2022</dt><dd><b>UBS</b>. Data scientist, then lead. NLP on financial documents in a regulated bank.</dd></div>
-      <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>. Data operations.</dd></div>
-    </dl>
-    <p>PhD from the Jagiellonian University, on generative AI and big data in the empirical sciences. Before that, philosophy and non-classical logics at the University of Warsaw.</p>
-    <p>Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I'm a co-author of the updated paper. I also co-edit warsaw.ai.news.</p>
+  <div class="clients">
+    <div>
+      <h3>A manufacturer</h3>
+      <p class="mono">2026, now</p>
+      <p>Senior GenAI Engineer. The AI layer of a new platform on AWS, in a team of eight.</p>
+    </div>
+    <div>
+      <h3>Onwelo</h3>
+      <p class="mono">2023–2026</p>
+      <p>Tech lead and AI architect on close to thirty projects, from the first client conversation to production.</p>
+    </div>
+    <div>
+      <h3>Capgemini</h3>
+      <p class="mono">2022–2023</p>
+      <p>NLP and data engineering on Azure.</p>
+    </div>
+    <div>
+      <h3>UBS</h3>
+      <p class="mono">2019–2022</p>
+      <p>Data scientist, then lead. NLP on financial documents in a regulated bank.</p>
+    </div>
+    <div>
+      <h3>Hitachi Vantara</h3>
+      <p class="mono">2018–2019</p>
+      <p>Data operations.</p>
+    </div>
+    <div>
+      <h3>Jagiellonian University</h3>
+      <p class="mono">PhD</p>
+      <p>Generative AI and big data in the empirical sciences.</p>
+    </div>
+    <div>
+      <h3>University of Warsaw</h3>
+      <p class="mono">MA</p>
+      <p>Philosophy, non-classical logics.</p>
+    </div>
+    <div>
+      <h3>Publications</h3>
+      <p class="mono">4 papers</p>
+      <p>All peer-reviewed, on GPT-3 and big data. I also co-edit warsaw.ai.news.</p>
+    </div>
   </div>
   <h2>More side work.</h2>
   <div class="clients">
     <div>
+      <h3><a href="https://github.com/th00masml/ice-id-label-audit">Errors in a public benchmark</a></h3>
+      <p>I audited its labels and found mistakes. The author confirmed them, and I’m a co-author of the updated paper.</p>
+    </div>
+    <div>
       <h3><a href="https://github.com/th00masml/record-linkage-commercial">Same name, different person</a></h3>
-      <p>Matching people across Icelandic censuses. A hand-written rule scored 0.905 AUC, the LLM 0.816. On a later, cleaner set they tied. On clean, structured fields, use a rule.</p>
+      <p>Matching people across Icelandic censuses. A hand-written rule scored 0.905 AUC, the LLM 0.816. On a later, cleaner set they tied.</p>
     </div>
     <div>
       <h3><a href="https://github.com/th00masml/copyguard">Almeida, not Almelda</a></h3>
-      <p>Limits a model to text that exists in the document while it copies a field. In 2,901 outputs nothing was invented. Most of the errors it stopped came back as the wrong piece of the document.</p>
+      <p>Limits a model to text that exists in the document. In 2,901 outputs nothing was invented, though some came from the wrong place.</p>
     </div>
     <div>
       <h3><a href="https://th00masml.github.io/knowledge-map/">Knowledge map</a></h3>
-      <p>Paste a repository or an error and get a map of what was found and what to do about it. Runs in the browser, fixed rules, no AI. <a href="https://github.com/th00masml/knowledge-map">Code</a></p>
+      <p>Paste a repository or an error, get a map of what was found and what to do about it. Fixed rules, no AI. <a href="https://github.com/th00masml/knowledge-map">Code</a></p>
     </div>
   </div>
   <h2>When to write to me.</h2>
   <div class="about">
-    <ul>
+    <ul class="when">
       <li>Your system gives wrong answers and nobody can say which ones.</li>
-      <li>It's right, but people wait too long for it.</li>
-      <li>The demo went well and the thing still isn't in production.</li>
+      <li>It’s right, but people wait too long for it.</li>
+      <li>The demo went well and the thing still isn’t in production.</li>
       <li>You have an idea and want to know if it needs an LLM before you pay for one.</li>
-      <li>Your data can't go to an outside model.</li>
+      <li>Your data can’t go to an outside model.</li>
     </ul>
     <p>I work remotely, on B2B terms, in Polish or English.</p>
     <p class="mail"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a></p>
