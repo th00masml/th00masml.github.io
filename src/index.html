@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="{{en||pl}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bartłomiej Nawara, PhD. Senior AI Engineer</title>
+<meta name="claude:search" content="{{Portfolio and contact page of an AI engineer. Opens with a small game: find the wrong figure in an AI answer. Then services, six projects with results, experience and contact. Yellow, pink and white, like carbon-copy forms.||Portfolio i strona kontaktowa inżyniera AI. Otwiera ją mała gra: znajdź błędną liczbę w odpowiedzi AI. Dalej usługi, sześć projektów z wynikami, doświadczenie i kontakt.}}">
+<meta name="description" content="{{I fix LLM systems that are slow or give wrong answers. Agents, RAG and text-to-SQL. Ten years in commercial ML, remote from Poland.||Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi. Agenci, RAG i text-to-SQL. Dziesięć lat w komercyjnym ML, zdalnie z Polski.}}">
+<meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
+<meta property="og:description" content="{{I fix LLM systems that are slow or give wrong answers.||Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi.}}">
+<meta property="og:image" content="https://th00masml.github.io/assets/share.png">
+<meta property="og:url" content="https://th00masml.github.io/{{||pl/}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://th00masml.github.io/{{||pl/}}">
+<link rel="alternate" hreflang="en" href="https://th00masml.github.io/">
+<link rel="alternate" hreflang="pl" href="https://th00masml.github.io/pl/">
+<link rel="icon" href="{{||../}}assets/avatar.png">
+<link rel="stylesheet" href="{{||../}}style.css">
+</head>
+<body>
+<a class="skip" href="#work">{{Skip to projects||Przejdź do projektów}}</a>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="name" href="{{index.html||index.html}}">Bartłomiej Nawara, PhD</a>
+    <nav aria-label="{{Main||Główna}}">
+      <a href="#help">{{Services||Usługi}}</a>
+      <a href="#work">{{Projects||Projekty}}</a>
+      <a href="#experience">{{Experience||Doświadczenie}}</a>
+      <a href="#contact">{{Contact||Kontakt}}</a>
+      <a class="lang" href="{{pl/index.html||../index.html}}" hreflang="{{pl||en}}" lang="{{pl||en}}">{{Polski||English}}</a>
+    </nav>
+  </header>
+
+  <main class="wrap opening">
+    <div class="pitch">
+      <h1>{{I fix LLM systems that are slow or give wrong answers.||Naprawiam systemy LLM, które działają wolno albo podają błędne odpowiedzi.}}</h1>
+      <p>{{Try the job. One detail in this AI answer doesn’t match the invoice. Click it.||Spróbuj sam. Jeden szczegół w tej odpowiedzi AI nie zgadza się z fakturą. Kliknij go.}}</p>
+    </div>
+
+    <section class="demo" id="demo" aria-label="{{Find the wrong detail||Znajdź błędny szczegół}}">
+      <div class="sheet source">
+        <h2>{{The invoice||Faktura}}</h2>
+        <dl>
+          <div data-row="no"><dt>{{Number||Numer}}</dt><dd>FV-2026-0418</dd></div>
+          <div data-row="who"><dt>{{Supplier||Dostawca}}</dt><dd>Dolina Paper</dd></div>
+          <div data-row="issued"><dt>{{Issued||Data wystawienia}}</dt><dd>14.04.2026</dd></div>
+          <div data-row="net"><dt>{{Net amount||Kwota netto}}</dt><dd>{{1000.50||1000,50}} EUR</dd></div>
+          <div data-row="vat"><dt>VAT 23%</dt><dd>{{230.12||230,12}} EUR</dd></div>
+          <div data-row="total"><dt>{{Total to pay||Razem do zapłaty}}</dt><dd>{{1230.62||1230,62}} EUR</dd></div>
+          <div data-row="due"><dt>{{Payment due||Termin płatności}}</dt><dd>14.05.2026</dd></div>
+        </dl>
+      </div>
+      <div class="sheet answer">
+        <h2>{{The AI’s answer||Odpowiedź AI}}</h2>
+        <p class="said">{{Invoice <button data-fact="no">FV-2026-0418</button> from <button data-fact="who">Dolina Paper</button> was issued on <button data-fact="issued">14.04.2026</button>. The net amount is <button data-fact="net">1000.51 EUR</button>. VAT at 23% is <button data-fact="vat">230.12 EUR</button>. The total to pay is <button data-fact="total">1230.62 EUR</button>. Payment is due <button data-fact="due">14.05.2026</button>.||Faktura <button data-fact="no">FV-2026-0418</button> od dostawcy <button data-fact="who">Dolina Paper</button>, data wystawienia <button data-fact="issued">14.04.2026</button>. Kwota netto to <button data-fact="net">1000,51 EUR</button>. VAT 23% to <button data-fact="vat">230,12 EUR</button>. Razem do zapłaty jest <button data-fact="total">1230,62 EUR</button>. Termin płatności to <button data-fact="due">14.05.2026</button>.}}</p>
+        <p class="note" id="note" role="status"
+          data-ok="{{That one matches the invoice. Keep looking.||To się zgadza z fakturą. Szukaj dalej.}}"
+          data-found="{{Found it in %s s. The invoice says 1000.50.||Znalezione w %s s. Na fakturze jest 1000,50.}}"
+          data-shown="{{Here it is. The invoice says 1000.50.||Tu jest błąd. Na fakturze jest 1000,50.}}"></p>
+        <button class="plain" id="show">{{Show me the mistake||Pokaż błąd}}</button>
+        <div class="after" id="after" hidden>
+          <p>{{My open-source checker flags this answer as <strong>UNSUPPORTED_CLAIM</strong> before a user sees it. Its number check runs below. Try to get a wrong figure past it.||Mój otwarty weryfikator oznacza tę odpowiedź jako <strong>UNSUPPORTED_CLAIM</strong>, zanim zobaczy ją użytkownik. Poniżej działa jego kontrola liczb. Spróbuj przemycić błędną liczbę.}}</p>
+          <label for="try">{{Edit the answer||Zmień odpowiedź}}</label>
+          <textarea id="try" rows="3" spellcheck="false">{{The net amount is 1 000,50 EUR and payment is due 2026-05-14.||Kwota netto to 1 000,50 EUR, a termin płatności to 2026-05-14.}}</textarea>
+          <p class="verdict" id="verdict" role="status"
+            data-pass="{{Every figure is in the invoice.||Każda liczba jest na fakturze.}}"
+            data-fail="{{Not in the invoice:||Nie ma na fakturze:}}"
+            data-none="{{No figures to check.||Brak liczb do sprawdzenia.}}"></p>
+          <p class="small">{{It checks that a figure exists in the source, not that it’s used in the right place. The full version checks more: ||Sprawdza, czy liczba jest w źródle, a nie czy trafiła we właściwe miejsce. Pełna wersja sprawdza więcej: }}<a href="https://github.com/th00masml/rag-claim-gate">rag-claim-gate</a>.</p>
+        </div>
+      </div>
+    </section>
+    <p class="small sample">{{The invoice and supplier are made up.||Faktura i dostawca są zmyślone.}}</p>
+  </main>
+</div>
+
+<section class="wrap help" id="help">
+  <h2>{{When to call me||Kiedy do mnie napisać}}</h2>
+  <div class="cases">
+    <article>
+      <h3>{{“It sounds right, but the numbers are wrong.”||„Brzmi dobrze, ale liczby się nie zgadzają”.}}</h3>
+      <p>{{I build a test set from your real cases, find where the wrong answers come from, and add checks that stop them before a user sees them.||Buduję zestaw testów z Twoich prawdziwych przypadków, znajduję źródło błędnych odpowiedzi i dodaję kontrole, które zatrzymują je przed użytkownikiem.}}</p>
+    </article>
+    <article>
+      <h3>{{“People wait half a minute for a reply.”||„Na odpowiedź czeka się pół minuty”.}}</h3>
+      <p>{{I measure the whole path, from click to answer, and cut what costs the most time. One feature went from 30 seconds to 4.||Mierzę całą drogę, od kliknięcia do odpowiedzi, i wycinam to, co zabiera najwięcej czasu. Jedna funkcja przyspieszyła z 30 do 4 sekund.}}</p>
+      <div class="bars" aria-hidden="true">
+        <div><span>{{Before||Przed}}</span><i style="--w:100%"></i><b>30 s</b></div>
+        <div class="good"><span>{{After||Po}}</span><i style="--w:13.3%"></i><b>4 s</b></div>
+      </div>
+    </article>
+    <article>
+      <h3>{{“The agent says it’s done. It isn’t.”||„Agent twierdzi, że zrobił. Nie zrobił”.}}</h3>
+      <p>{{I make the system check what was actually saved instead of trusting the agent’s report, so a silent failure becomes a visible one.||System sprawdza, co naprawdę zostało zapisane, zamiast wierzyć raportowi agenta. Cicha awaria staje się widoczna.}}</p>
+    </article>
+  </div>
+
+  <div class="how">
+    <h3>{{How I work||Jak pracuję}}</h3>
+    <ul>
+      <li>{{The smallest thing a real user can touch comes first.||Najpierw powstaje najmniejsza rzecz, której może użyć prawdziwy użytkownik.}}</li>
+      <li>{{Tests come before the prompt gets clever.||Testy są wcześniej niż wymyślny prompt.}}</li>
+      <li>{{If a dictionary beats the LLM, the dictionary ships.||Jeśli słownik wygrywa z LLM, wdrażam słownik.}}</li>
+      <li>{{Every release has an off switch.||Każde wdrożenie da się wyłączyć.}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="intro">
+      <h2>{{Projects you can check yourself||Projekty, które możesz sprawdzić}}</h2>
+      <p>{{Client work stays with clients. These six are my own, with public code and results. Where something didn’t work, it says so.||Praca dla klientów zostaje u klientów. Te sześć projektów jest moich, z publicznym kodem i wynikami. Jeśli coś nie zadziałało, jest to napisane.}}</p>
+    </div>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/agent-reliability-guards">{{Catching agents that report false success||Wykrywanie agentów, które zgłaszają fałszywy sukces}}</a></h3>
+        <p>{{A calendar service changes silently. The agent books a meeting with nobody invited and says it’s done. I added a guard that reads the saved record back and compares.||Usługa kalendarza zmienia się bez ostrzeżenia. Agent tworzy spotkanie bez zaproszonych i mówi, że gotowe. Dodałem kontrolę, która odczytuje zapisany rekord i porównuje.}}</p>
+      </div>
+      <div class="result">
+        <p>{{False success, out of 200 runs||Fałszywy sukces na 200 uruchomień}}</p>
+        <div class="bars">
+          <div><span>{{No guard||Bez kontroli}}</span><i style="--w:100%"></i><b>200</b></div>
+          <div class="good"><span>{{With guard||Z kontrolą}}</span><i style="--w:25%"></i><b>50</b></div>
+        </div>
+        <p class="limit">{{It catches three of the four changes tested. It reports the failure and doesn’t repair it.||Wykrywa trzy z czterech badanych zmian. Zgłasza awarię, ale jej nie naprawia.}}</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/rag-claim-gate">{{Checking an answer against its own sources||Sprawdzanie odpowiedzi z jej własnymi źródłami}}</a></h3>
+        <p>{{A cited answer can still be wrong. This Python library compares every number, date and code with the source, and spots answers that mix two versions of a document. The core makes no LLM calls.||Odpowiedź z przypisem też może być błędna. Ta biblioteka w Pythonie porównuje każdą liczbę, datę i kod ze źródłem oraz wykrywa mieszanie dwóch wersji dokumentu. Jej rdzeń nie wywołuje LLM.}}</p>
+      </div>
+      <div class="result">
+        <p>{{Time to check one answer||Czas sprawdzenia jednej odpowiedzi}}</p>
+        <p class="figure">{{under 0.2 ms||poniżej 0,2 ms}}</p>
+        <p class="limit">{{95th percentile on 60 synthetic test cases, all judged correctly. Not yet measured on production traffic.||95. percentyl na 60 syntetycznych przypadkach, wszystkie ocenione poprawnie. Bez pomiaru na ruchu produkcyjnym.}}</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/cause-of-death-coding">{{Knowing when to use the LLM||Kiedy w ogóle używać LLM}}</a></h3>
+        <p>{{Old death records had to be sorted into medical categories. A plain dictionary did at least as well as a frontier LLM overall, while the LLM won on unfamiliar terms. So I sent it only those.||Stare akta zgonów trzeba było przypisać do kategorii medycznych. Zwykły słownik wypadł ogólnie nie gorzej niż czołowy LLM, za to LLM wygrał na nieznanych terminach. Dostał więc tylko je.}} <a href="https://doi.org/10.5281/zenodo.24834490">{{Read the preprint||Przeczytaj preprint}}</a></p>
+      </div>
+      <div class="result">
+        <p>{{Accuracy on 300 records||Trafność na 300 rekordach}}</p>
+        <div class="bars">
+          <div><span>{{LLM alone||Sam LLM}}</span><i style="--w:66.7%"></i><b>{{66.7%||66,7%}}</b></div>
+          <div><span>{{Dictionary||Słownik}}</span><i style="--w:70.7%"></i><b>{{70.7%||70,7%}}</b></div>
+          <div class="good"><span>{{Both||Razem}}</span><i style="--w:75%"></i><b>75%</b></div>
+        </div>
+        <p class="limit">{{The gain comes from 33 unfamiliar terms, so it needs a larger test.||Zysk pochodzi z 33 nieznanych terminów, więc wymaga większego testu.}}</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/record-linkage-commercial">{{Finding the same person in two registers||Ta sama osoba w dwóch rejestrach}}</a></h3>
+        <p>{{Can an LLM match people across census records better than a hand-written rule? I set the pass mark before the test. The LLM missed it, so the answer for clean, structured data is: use the rule.||Czy LLM lepiej niż ręcznie napisana reguła dopasuje osoby w spisach ludności? Próg ustaliłem przed testem. LLM go nie osiągnął, więc dla czystych, uporządkowanych danych odpowiedź brzmi: użyj reguły.}}</p>
+      </div>
+      <div class="result">
+        <p>{{Match quality (AUC) on 200 pairs||Jakość dopasowania (AUC) na 200 parach}}</p>
+        <div class="bars">
+          <div><span>LLM</span><i style="--w:81.6%"></i><b>{{0.816||0,816}}</b></div>
+          <div class="good"><span>{{Rule||Reguła}}</span><i style="--w:90.5%"></i><b>{{0.905||0,905}}</b></div>
+        </div>
+        <p class="limit">{{In a later test on 400 cleaner pairs the LLM drew level.||W późniejszym teście na 400 czystszych parach LLM zremisował.}}</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/copyguard">{{Making invented values impossible||Koniec ze zmyślonymi wartościami}}</a></h3>
+        <p>{{When a model copies a name or an amount from a document, it can change a letter. CopyGuard limits it, while it writes, to text that exists in the document.||Kiedy model przepisuje nazwisko albo kwotę z dokumentu, może zmienić literę. CopyGuard już w trakcie pisania ogranicza go do tekstu, który jest w dokumencie.}}</p>
+      </div>
+      <div class="result">
+        <p>{{Values not in the document||Wartości spoza dokumentu}}</p>
+        <p class="figure">{{0 of 2,901||0 z 2901}}</p>
+        <p class="limit">{{It stops invention, not every error. The model can still copy the wrong part of the document.||Zatrzymuje zmyślanie, nie każdy błąd. Model nadal może przepisać niewłaściwy fragment.}}</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://th00masml.github.io/knowledge-map/">{{Knowledge map for developers||Mapa wiedzy dla programistów}}</a></h3>
+        <p>{{Paste a repository, an error or some code. You get a map of what’s wrong, what to do about it and where to read more. It runs in the browser, with no account.||Wklej repozytorium, błąd albo kod. Dostaniesz mapę: co jest nie tak, co z tym zrobić i gdzie doczytać. Działa w przeglądarce, bez konta.}} <a href="https://github.com/th00masml/knowledge-map">{{See the code||Zobacz kod}}</a></p>
+      </div>
+      <div class="result">
+        <a href="https://th00masml.github.io/knowledge-map/"><img src="{{||../}}assets/knowledge-map.png" alt="{{The tool showing one problem in pasted code traced to its fix||Narzędzie prowadzi od problemu w kodzie do jego poprawki}}" loading="lazy"></a>
+      </div>
+    </article>
+
+    <p class="more"><a href="https://github.com/th00masml?tab=repositories">{{See all repositories on GitHub||Zobacz wszystkie repozytoria na GitHubie}}</a></p>
+  </div>
+</section>
+
+<section class="wrap experience" id="experience">
+  <h2>{{Ten years in commercial ML||Dziesięć lat w komercyjnym ML}}</h2>
+  <ol>
+    <li><h3>{{Now: manufacturing||Teraz: produkcja}}</h3><p>{{AI agents and text-to-SQL on AWS, so people can ask company data questions in plain language.||Agenci AI i text-to-SQL na AWS: pytania do danych firmy zadawane zwykłym językiem.}}</p></li>
+    <li><h3>{{Before: consulting||Wcześniej: konsulting}}</h3><p>{{Close to thirty client projects.||Blisko trzydzieści projektów dla klientów.}}</p></li>
+    <li><h3>{{First: banking||Na początku: bankowość}}</h3><p>{{Language models on financial documents, back when BERT was new.||Modele językowe na dokumentach finansowych, kiedy BERT był nowością.}}</p></li>
+  </ol>
+  <p class="tools">{{I hold a PhD and work in Python, LangGraph, FastAPI, AWS Bedrock and Azure OpenAI, with Langfuse for tracing.||Mam doktorat. Pracuję w Pythonie, LangGraph, FastAPI, AWS Bedrock i Azure OpenAI, a działanie systemów śledzę w Langfuse.}}</p>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>{{Send me one wrong answer||Przyślij mi jedną błędną odpowiedź}}</h2>
+    <p>{{Tell me what your system does, what it answered and what it should have said. Leave out anything confidential.||Napisz, co robi Twój system, co odpowiedział i co powinien był odpowiedzieć. Pomiń wszystko, co poufne.}}</p>
+    <p class="mail"><a href="mailto:barteknawara@gmail.com?subject={{One%20wrong%20answer||Jedna%20b%C5%82%C4%99dna%20odpowied%C5%BA}}&amp;body={{What%20the%20system%20does%3A%0A%0AWhat%20it%20answered%3A%0A%0AWhat%20it%20should%20have%20said%3A%0A||Co%20robi%20system%3A%0A%0ACo%20odpowiedzia%C5%82%3A%0A%0ACo%20powinien%20by%C5%82%20odpowiedzie%C4%87%3A%0A}}">barteknawara@gmail.com</a></p>
+    <ul>
+      <li><a href="{{card.html||card.html}}">{{Business card||Wizytówka}}</a></li>
+      <li><a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a></li>
+      <li><a href="https://github.com/th00masml">GitHub</a></li>
+    </ul>
+    <p class="small">{{Bartłomiej Nawara. Remote from Poland.||Bartłomiej Nawara. Zdalnie z Polski.}}</p>
+  </div>
+</footer>
+<script src="{{||../}}demo.js"></script>
+</body>
+</html>

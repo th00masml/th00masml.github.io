@@ -4,42 +4,223 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bartłomiej Nawara, PhD. Senior AI Engineer</title>
-<meta name="description" content="Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.">
+<meta name="claude:search" content="Portfolio and contact page of an AI engineer. Opens with a small game: find the wrong figure in an AI answer. Then services, six projects with results, experience and contact. Yellow, pink and white, like carbon-copy forms.">
+<meta name="description" content="I fix LLM systems that are slow or give wrong answers. Agents, RAG and text-to-SQL. Ten years in commercial ML, remote from Poland.">
 <meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
-<meta property="og:description" content="LLM agents, RAG and text-to-SQL on AWS. I test where they break.">
-<meta property="og:image" content="https://th00masml.github.io/assets/panel.jpg">
+<meta property="og:description" content="I fix LLM systems that are slow or give wrong answers.">
+<meta property="og:image" content="https://th00masml.github.io/assets/share.png">
+<meta property="og:url" content="https://th00masml.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://th00masml.github.io/">
+<link rel="alternate" hreflang="en" href="https://th00masml.github.io/">
+<link rel="alternate" hreflang="pl" href="https://th00masml.github.io/pl/">
 <link rel="icon" href="assets/avatar.png">
-<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio. Panel photo: Unsplash. -->
-<header id="profile">
-  <div>
-    <h1>Bartłomiej Nawara, PhD</h1>
-    <p class="role">Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.</p>
-    <p class="mono">Remote from Poland</p>
-    <nav>
-      <a href="https://github.com/th00masml">GitHub</a>
-      <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a>
-      <a href="mailto:barteknawara@gmail.com">Email</a>
+<a class="skip" href="#work">Skip to projects</a>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="name" href="index.html">Bartłomiej Nawara, PhD</a>
+    <nav aria-label="Main">
+      <a href="#help">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="lang" href="pl/index.html" hreflang="pl" lang="pl">Polski</a>
     </nav>
+  </header>
+
+  <main class="wrap opening">
+    <div class="pitch">
+      <h1>I fix LLM systems that are slow or give wrong answers.</h1>
+      <p>Try the job. One detail in this AI answer doesn’t match the invoice. Click it.</p>
+    </div>
+
+    <section class="demo" id="demo" aria-label="Find the wrong detail">
+      <div class="sheet source">
+        <h2>The invoice</h2>
+        <dl>
+          <div data-row="no"><dt>Number</dt><dd>FV-2026-0418</dd></div>
+          <div data-row="who"><dt>Supplier</dt><dd>Dolina Paper</dd></div>
+          <div data-row="issued"><dt>Issued</dt><dd>14.04.2026</dd></div>
+          <div data-row="net"><dt>Net amount</dt><dd>1000.50 EUR</dd></div>
+          <div data-row="vat"><dt>VAT 23%</dt><dd>230.12 EUR</dd></div>
+          <div data-row="total"><dt>Total to pay</dt><dd>1230.62 EUR</dd></div>
+          <div data-row="due"><dt>Payment due</dt><dd>14.05.2026</dd></div>
+        </dl>
+      </div>
+      <div class="sheet answer">
+        <h2>The AI’s answer</h2>
+        <p class="said">Invoice <button data-fact="no">FV-2026-0418</button> from <button data-fact="who">Dolina Paper</button> was issued on <button data-fact="issued">14.04.2026</button>. The net amount is <button data-fact="net">1000.51 EUR</button>. VAT at 23% is <button data-fact="vat">230.12 EUR</button>. The total to pay is <button data-fact="total">1230.62 EUR</button>. Payment is due <button data-fact="due">14.05.2026</button>.</p>
+        <p class="note" id="note" role="status"
+          data-ok="That one matches the invoice. Keep looking."
+          data-found="Found it in %s s. The invoice says 1000.50."
+          data-shown="Here it is. The invoice says 1000.50."></p>
+        <button class="plain" id="show">Show me the mistake</button>
+        <div class="after" id="after" hidden>
+          <p>My open-source checker flags this answer as <strong>UNSUPPORTED_CLAIM</strong> before a user sees it. Its number check runs below. Try to get a wrong figure past it.</p>
+          <label for="try">Edit the answer</label>
+          <textarea id="try" rows="3" spellcheck="false">The net amount is 1 000,50 EUR and payment is due 2026-05-14.</textarea>
+          <p class="verdict" id="verdict" role="status"
+            data-pass="Every figure is in the invoice."
+            data-fail="Not in the invoice:"
+            data-none="No figures to check."></p>
+          <p class="small">It checks that a figure exists in the source, not that it’s used in the right place. The full version checks more: <a href="https://github.com/th00masml/rag-claim-gate">rag-claim-gate</a>.</p>
+        </div>
+      </div>
+    </section>
+    <p class="small sample">The invoice and supplier are made up.</p>
+  </main>
+</div>
+
+<section class="wrap help" id="help">
+  <h2>When to call me</h2>
+  <div class="cases">
+    <article>
+      <h3>“It sounds right, but the numbers are wrong.”</h3>
+      <p>I build a test set from your real cases, find where the wrong answers come from, and add checks that stop them before a user sees them.</p>
+    </article>
+    <article>
+      <h3>“People wait half a minute for a reply.”</h3>
+      <p>I measure the whole path, from click to answer, and cut what costs the most time. One feature went from 30 seconds to 4.</p>
+      <div class="bars" aria-hidden="true">
+        <div><span>Before</span><i style="--w:100%"></i><b>30 s</b></div>
+        <div class="good"><span>After</span><i style="--w:13.3%"></i><b>4 s</b></div>
+      </div>
+    </article>
+    <article>
+      <h3>“The agent says it’s done. It isn’t.”</h3>
+      <p>I make the system check what was actually saved instead of trusting the agent’s report, so a silent failure becomes a visible one.</p>
+    </article>
   </div>
-</header>
-<main>
-  <h2>Work.</h2>
-  <div class="projects">
-    <a href="https://github.com/th00masml/agent-reliability-guards"><img src="assets/agent-reliability-guards-dark.svg" width="416" height="250" alt="agent-reliability-guards. The agent said it was done. False success in 200 of 200 runs without a guard, 50 of 200 with one."></a>
-    <a href="https://github.com/th00masml/rag-claim-gate"><img src="assets/rag-claim-gate-dark.svg" width="416" height="250" alt="rag-claim-gate. Checks a RAG answer against its own sources. Flags 1000.51 when the source says 1000.50."></a>
-    <a href="https://github.com/th00masml/cause-of-death-coding"><img src="assets/cause-of-death-coding-dark.svg" width="416" height="250" alt="cause-of-death-coding. A dictionary beat the LLM on 300 records, 0.707 against 0.667."></a>
-    <a href="https://github.com/th00masml/yadav-husain-dependency-length"><img src="assets/yadav-husain-dependency-length-dark.svg" width="416" height="250" alt="yadav-husain-dependency-length. Two measures disagree in 26 of 26 treebanks on a weak baseline, 6 of 26 on a strong one."></a>
+
+  <div class="how">
+    <h3>How I work</h3>
+    <ul>
+      <li>The smallest thing a real user can touch comes first.</li>
+      <li>Tests come before the prompt gets clever.</li>
+      <li>If a dictionary beats the LLM, the dictionary ships.</li>
+      <li>Every release has an off switch.</li>
+    </ul>
   </div>
-  <h2>About.</h2>
-  <div class="about">
-    <p>I build LLM systems for companies, and most of my time goes into finding out where they're wrong.</p>
-    <p>Eight years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it's agents and text-to-SQL on AWS for a manufacturer.</p>
-    <p>Most of what I build belongs to clients, so it isn't here. What is here is side work, usually something I wanted to check and couldn't check at work. When a result came out negative, I left it in.</p>
-    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Projects you can check yourself</h2>
+      <p>Client work stays with clients. These six are my own, with public code and results. Where something didn’t work, it says so.</p>
+    </div>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/agent-reliability-guards">Catching agents that report false success</a></h3>
+        <p>A calendar service changes silently. The agent books a meeting with nobody invited and says it’s done. I added a guard that reads the saved record back and compares.</p>
+      </div>
+      <div class="result">
+        <p>False success, out of 200 runs</p>
+        <div class="bars">
+          <div><span>No guard</span><i style="--w:100%"></i><b>200</b></div>
+          <div class="good"><span>With guard</span><i style="--w:25%"></i><b>50</b></div>
+        </div>
+        <p class="limit">It catches three of the four changes tested. It reports the failure and doesn’t repair it.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/rag-claim-gate">Checking an answer against its own sources</a></h3>
+        <p>A cited answer can still be wrong. This Python library compares every number, date and code with the source, and spots answers that mix two versions of a document. The core makes no LLM calls.</p>
+      </div>
+      <div class="result">
+        <p>Time to check one answer</p>
+        <p class="figure">under 0.2 ms</p>
+        <p class="limit">95th percentile on 60 synthetic test cases, all judged correctly. Not yet measured on production traffic.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/cause-of-death-coding">Knowing when to use the LLM</a></h3>
+        <p>Old death records had to be sorted into medical categories. A plain dictionary did at least as well as a frontier LLM overall, while the LLM won on unfamiliar terms. So I sent it only those. <a href="https://doi.org/10.5281/zenodo.24834490">Read the preprint</a></p>
+      </div>
+      <div class="result">
+        <p>Accuracy on 300 records</p>
+        <div class="bars">
+          <div><span>LLM alone</span><i style="--w:66.7%"></i><b>66.7%</b></div>
+          <div><span>Dictionary</span><i style="--w:70.7%"></i><b>70.7%</b></div>
+          <div class="good"><span>Both</span><i style="--w:75%"></i><b>75%</b></div>
+        </div>
+        <p class="limit">The gain comes from 33 unfamiliar terms, so it needs a larger test.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/record-linkage-commercial">Finding the same person in two registers</a></h3>
+        <p>Can an LLM match people across census records better than a hand-written rule? I set the pass mark before the test. The LLM missed it, so the answer for clean, structured data is: use the rule.</p>
+      </div>
+      <div class="result">
+        <p>Match quality (AUC) on 200 pairs</p>
+        <div class="bars">
+          <div><span>LLM</span><i style="--w:81.6%"></i><b>0.816</b></div>
+          <div class="good"><span>Rule</span><i style="--w:90.5%"></i><b>0.905</b></div>
+        </div>
+        <p class="limit">In a later test on 400 cleaner pairs the LLM drew level.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://github.com/th00masml/copyguard">Making invented values impossible</a></h3>
+        <p>When a model copies a name or an amount from a document, it can change a letter. CopyGuard limits it, while it writes, to text that exists in the document.</p>
+      </div>
+      <div class="result">
+        <p>Values not in the document</p>
+        <p class="figure">0 of 2,901</p>
+        <p class="limit">It stops invention, not every error. The model can still copy the wrong part of the document.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3><a href="https://th00masml.github.io/knowledge-map/">Knowledge map for developers</a></h3>
+        <p>Paste a repository, an error or some code. You get a map of what’s wrong, what to do about it and where to read more. It runs in the browser, with no account. <a href="https://github.com/th00masml/knowledge-map">See the code</a></p>
+      </div>
+      <div class="result">
+        <a href="https://th00masml.github.io/knowledge-map/"><img src="assets/knowledge-map.png" alt="The tool showing one problem in pasted code traced to its fix" loading="lazy"></a>
+      </div>
+    </article>
+
+    <p class="more"><a href="https://github.com/th00masml?tab=repositories">See all repositories on GitHub</a></p>
   </div>
-</main>
+</section>
+
+<section class="wrap experience" id="experience">
+  <h2>Ten years in commercial ML</h2>
+  <ol>
+    <li><h3>Now: manufacturing</h3><p>AI agents and text-to-SQL on AWS, so people can ask company data questions in plain language.</p></li>
+    <li><h3>Before: consulting</h3><p>Close to thirty client projects.</p></li>
+    <li><h3>First: banking</h3><p>Language models on financial documents, back when BERT was new.</p></li>
+  </ol>
+  <p class="tools">I hold a PhD and work in Python, LangGraph, FastAPI, AWS Bedrock and Azure OpenAI, with Langfuse for tracing.</p>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Send me one wrong answer</h2>
+    <p>Tell me what your system does, what it answered and what it should have said. Leave out anything confidential.</p>
+    <p class="mail"><a href="mailto:barteknawara@gmail.com?subject=One%20wrong%20answer&amp;body=What%20the%20system%20does%3A%0A%0AWhat%20it%20answered%3A%0A%0AWhat%20it%20should%20have%20said%3A%0A">barteknawara@gmail.com</a></p>
+    <ul>
+      <li><a href="card.html">Business card</a></li>
+      <li><a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a></li>
+      <li><a href="https://github.com/th00masml">GitHub</a></li>
+    </ul>
+    <p class="small">Bartłomiej Nawara. Remote from Poland.</p>
+  </div>
+</footer>
+<script src="demo.js"></script>
 </body>
 </html>
