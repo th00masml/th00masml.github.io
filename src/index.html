@@ -7,144 +7,77 @@
 <meta name="description" content="{{Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.||Senior AI Engineer. Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.}}">
 <meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
 <meta property="og:description" content="{{LLM agents, RAG and text-to-SQL on AWS. I test where they break.||Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.}}">
-<meta property="og:image" content="https://th00masml.github.io/assets/share.png">
+<meta property="og:image" content="https://th00masml.github.io/assets/panel.jpg">
 <meta property="og:url" content="https://th00masml.github.io/{{||pl/}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://th00masml.github.io/{{||pl/}}">
 <link rel="alternate" hreflang="en" href="https://th00masml.github.io/">
 <link rel="alternate" hreflang="pl" href="https://th00masml.github.io/pl/">
 <link rel="icon" href="{{||../}}assets/avatar.png">
-<link rel="stylesheet" href="{{||../}}style.css">
+<link rel="stylesheet" href="{{||../}}index.css">
 </head>
 <body>
-<!-- Photo: Unsplash. -->
-<header class="top">
-  <div class="intro">
-    <p class="bar"><span>Bartłomiej Nawara, PhD</span> <a href="{{pl/index.html||../index.html}}" hreflang="{{pl||en}}" lang="{{pl||en}}">{{Polski||English}}</a></p>
-    <div>
-      <h1>{{I build LLM systems for companies, and most of my time goes into finding out where they’re wrong.||Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.}}</h1>
-      <p>{{Senior AI Engineer, remote from Poland. Agents, RAG and text-to-SQL.||Senior AI Engineer, zdalnie z Polski. Agenci, RAG i text-to-SQL.}}</p>
-      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a> <a href="https://github.com/th00masml">GitHub</a></p>
-    </div>
+<!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio. Panel photo: Unsplash. -->
+<header id="profile">
+  <div>
+    <h1>Bartłomiej Nawara, PhD</h1>
+    <p class="role">{{Senior AI Engineer. LLM agents, RAG and text-to-SQL on AWS. I test where they break.||Senior AI Engineer. Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.}}</p>
+    <p class="mono">{{Remote from Poland||Zdalnie z Polski}}</p>
+    <nav>
+      <a href="https://github.com/th00masml">GitHub</a>
+      <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a>
+      <a href="mailto:barteknawara@gmail.com">Email</a>
+      <a href="card.html">{{Card||Wizytówka}}</a>
+      <a href="{{pl/index.html||../index.html}}" hreflang="{{pl||en}}" lang="{{pl||en}}">{{Polski||English}}</a>
+    </nav>
   </div>
-  <div class="photo"></div>
 </header>
-
 <main>
-  <section>
-    <h2>{{Work||Praca}}</h2>
-    <div class="text">
-      <p>{{Ten years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it’s agents and text-to-SQL on AWS for a manufacturer.||Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.}}</p>
-      <p>{{Getting a model to answer is the easy part. Putting it in front of a customer takes a test set built from real cases and a way to see what actually happened in production. That second half is the work I like.||Skłonić model do odpowiedzi jest łatwo. Żeby pokazać go klientowi, trzeba mieć testy z prawdziwych przypadków i wgląd w to, co naprawdę stało się na produkcji. Tę drugą połowę lubię najbardziej.}}</p>
-      <ul>
-        <li>{{The smallest thing a real user can touch comes first.||Najpierw powstaje najmniejsza rzecz, której może dotknąć prawdziwy użytkownik.}}</li>
-        <li>{{Evals before the prompt gets clever.||Najpierw testy, dopiero potem sprytny prompt.}}</li>
-        <li>{{If a dictionary beats the LLM, the dictionary ships.||Jeśli słownik wygrywa z LLM, na produkcję idzie słownik.}}</li>
-        <li>{{Response time is measured end to end. I got one feature from thirty seconds down to four that way.||Czas odpowiedzi mierzę od początku do końca. Jedna funkcja zeszła tak z trzydziestu sekund do czterech.}}</li>
-        <li>{{Every release has an off switch.||Każde wydanie da się wyłączyć.}}</li>
-      </ul>
-      <p>{{Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI. Langfuse for traces.||Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI. Do śledzenia wywołań Langfuse.}}</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>{{For clients||Dla klientów}}</h2>
-    <div class="text">
+  <h2>{{Work||Projekty}}.</h2>
+  <div class="projects">
+    <a href="https://github.com/th00masml/agent-reliability-guards"><img src="{{||../}}assets/agent-reliability-guards-dark.svg" width="416" height="250" alt="{{agent-reliability-guards. The agent said it was done. False success in 200 of 200 runs without a guard, 50 of 200 with one.||agent-reliability-guards. Agent powiedział, że gotowe. Fałszywy sukces w 200 z 200 uruchomień bez kontroli, w 50 z 200 z kontrolą.}}"></a>
+    <a href="https://github.com/th00masml/rag-claim-gate"><img src="{{||../}}assets/rag-claim-gate-dark.svg" width="416" height="250" alt="{{rag-claim-gate. Checks a RAG answer against its own sources. Flags 1000.51 when the source says 1000.50.||rag-claim-gate. Porównuje odpowiedź RAG z jej źródłami. Zgłasza 1000.51, gdy w źródle jest 1000.50.}}"></a>
+    <a href="https://github.com/th00masml/cause-of-death-coding"><img src="{{||../}}assets/cause-of-death-coding-dark.svg" width="416" height="250" alt="{{cause-of-death-coding. A dictionary beat the LLM on 300 records, 0.707 against 0.667.||cause-of-death-coding. Słownik wygrał z LLM na 300 rekordach, 0,707 do 0,667.}}"></a>
+    <a href="https://github.com/th00masml/yadav-husain-dependency-length"><img src="{{||../}}assets/yadav-husain-dependency-length-dark.svg" width="416" height="250" alt="{{yadav-husain-dependency-length. Two measures disagree in 26 of 26 treebanks on a weak baseline, 6 of 26 on a strong one.||yadav-husain-dependency-length. Dwie miary przeczą sobie w 26 z 26 korpusów przy słabym punkcie odniesienia, w 6 z 26 przy mocnym.}}"></a>
+  </div>
+  <h2>{{For clients||Dla klientów}}.</h2>
+  <div class="clients">
+    <div>
       <h3>{{Text-to-SQL for a manufacturer||Text-to-SQL dla producenta}}</h3>
       <p>{{An agent on AWS that answers questions from manufacturing data. I built the first working version alone, and the client now presents it on its internal calls. I picked the production setup by measuring accuracy, latency and cost across open models.||Agent na AWS, który odpowiada na pytania z danych produkcyjnych. Pierwszą działającą wersję zbudowałem sam, a klient pokazuje ją teraz na wewnętrznych spotkaniach. Wariant produkcyjny wybrałem, mierząc trafność, czas i koszt na modelach otwartych.}}</p>
+    </div>
+    <div>
       <h3>{{Tickets filed by an agent||Agent, który zakłada zgłoszenia}}</h3>
       <p>{{A LangGraph agent that submits tickets into a live company ServiceNow. It checks the form, works out which fields depend on which, and matches each answer to the right one.||Agent w LangGraph, który wysyła zgłoszenia do działającego firmowego ServiceNow. Sprawdza formularz, ustala, które pola zależą od innych, i dopasowuje odpowiedzi do pól.}}</p>
+    </div>
+    <div>
       <h3>{{Odd entries in SAP||Nietypowe zapisy w SAP}}</h3>
       <p>{{Finds anomalies in journal entries. Classical ML together with an LLM classifier on AWS Bedrock.||Wykrywa anomalie w zapisach księgowych. Klasyczne ML razem z klasyfikacją LLM na AWS Bedrock.}}</p>
+    </div>
+    <div>
       <h3>{{Medical device parts||Części urządzeń medycznych}}</h3>
       <p>{{Six agents on AWS that analyse parts of medical equipment, MRI components for example.||Sześciu agentów na AWS, którzy analizują części sprzętu medycznego, na przykład rezonansu magnetycznego.}}</p>
     </div>
-  </section>
-
-  <section>
-    <h2>{{Experience||Doświadczenie}}</h2>
-    <div class="text">
-      <dl>
-        <div><dt>{{2026, now||2026, teraz}}</dt><dd><b>Senior GenAI Engineer</b>{{, for a manufacturer. The AI layer of a new platform on AWS, in a team of eight.||, dla producenta. Warstwa AI nowej platformy na AWS, w ośmioosobowym zespole.}}</dd></div>
-        <div><dt>2023–2026</dt><dd><b>Onwelo</b>{{. Tech lead and AI architect on close to thirty projects.||. Tech lead i architekt AI w blisko trzydziestu projektach.}}</dd></div>
-        <div><dt>2022–2023</dt><dd><b>Capgemini</b>{{. NLP and data engineering on Azure.||. NLP i inżynieria danych na Azure.}}</dd></div>
-        <div><dt>2019–2022</dt><dd><b>UBS</b>{{. Data scientist, then lead. NLP on financial documents.||. Data scientist, potem lead. NLP na dokumentach finansowych.}}</dd></div>
-        <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>{{. Data operations.||. Operacje na danych.}}</dd></div>
-      </dl>
-      <p>{{PhD from the Jagiellonian University, on generative AI and big data in the empirical sciences. Before that, philosophy and non-classical logics at the University of Warsaw.||Doktorat na Uniwersytecie Jagiellońskim, o generatywnej AI i big data w naukach empirycznych. Wcześniej filozofia i logiki nieklasyczne na Uniwersytecie Warszawskim.}}</p>
-      <p>{{Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I’m a co-author of the updated paper.||Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu.}}</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>{{Side projects||Projekty własne}}</h2>
-    <div class="text">
-      <p>{{Most of what I build belongs to clients, so the code isn’t here. What is here is side work, usually something I wanted to check and couldn’t check at work. When a result came out negative, I left it in.||Większość tego, co buduję, należy do klientów, więc kodu tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.}}</p>
-    </div>
-  </section>
-
-  <article class="lead">
-    <div class="text">
-      <h3><a href="https://github.com/th00masml/agent-reliability-guards">{{The agent said it was done||Agent powiedział, że gotowe}}</a></h3>
-      <p>{{A calendar API changes without warning and still answers OK. The agent reports a scheduled meeting, and nobody was invited. I put a guard between the agent and the API that reads the event back and compares it with what was asked.||API kalendarza zmienia się bez ostrzeżenia i nadal odpowiada OK. Agent melduje, że spotkanie jest umówione, a nikt nie został zaproszony. Między agentem a API postawiłem kontrolę, która odczytuje zapisane wydarzenie i porównuje je z poleceniem.}}</p>
-      <p>{{It misses changed defaults, because the stored event is exactly what the call asked for. And it only reports the failure. It doesn’t repair it.||Zmienionej wartości domyślnej nie widzi, bo zapisane wydarzenie zgadza się z wywołaniem. Poza tym tylko zgłasza błąd. Nie naprawia go.}}</p>
-    </div>
-    <table>
-      <caption>{{False “done”, out of 50 runs each||Fałszywe „gotowe” na 50 uruchomień}}</caption>
-      <thead><tr><th scope="col">{{What changed||Co się zmieniło}}</th><th scope="col">{{No guard||Bez kontroli}}</th><th scope="col">{{Guard||Z kontrolą}}</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">{{Field name||Nazwa pola}}</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">{{Field type||Typ pola}}</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">{{Meaning of start time||Znaczenie godziny startu}}</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">{{Default value||Wartość domyślna}}</th><td class="bad">50</td><td class="bad">50</td></tr>
-      </tbody>
-    </table>
-  </article>
-
-  <article class="lead">
-    <div class="text">
-      <h3><a href="https://github.com/th00masml/rag-claim-gate">{{One digit off, still cited||Jedna cyfra obok, a przypis się zgadza}}</a></h3>
-      <p>{{An answer can cite the right report and still get the number wrong. This library compares the numbers, dates and codes in an answer with its sources before the user sees it. No LLM calls in the core. So far it’s only been measured on 60 synthetic cases.||Odpowiedź może powołać się na właściwy raport i podać złą liczbę. Ta biblioteka porównuje liczby, daty i kody z odpowiedzi ze źródłami, zanim zobaczy je użytkownik. Rdzeń nie wywołuje LLM. Na razie zmierzona tylko na 60 syntetycznych przypadkach.}}</p>
-    </div>
-    <div class="check">
-      <p>{{Source||Źródło}}<br><b id="source">{{Revenue was 1000.50 on 2025-12-31.||Przychód na dzień 2025-12-31 to 1000,50.}}</b></p>
-      <label for="answer">{{Answer (you can edit it)||Odpowiedź (możesz ją zmienić)}}</label>
-      <input id="answer" autocomplete="off" value="{{Revenue was 1000.51 on 31.12.2025.||Przychód na dzień 31.12.2025 to 1000,51.}}">
-      <p id="verdict" role="status" data-pass="{{All figures are in the source.||Wszystkie liczby są w źródle.}}" data-fail="{{Not in the source:||Nie ma w źródle:}}" data-none="{{No figures to check.||Brak liczb do sprawdzenia.}}"></p>
-    </div>
-  </article>
-
-  <ul class="rest">
-    <li>
-      <h3><a href="https://github.com/th00masml/cause-of-death-coding">{{A dictionary beat the LLM||Słownik wygrał z LLM}}</a></h3>
-      <p>{{Old death records, coded to ICD chapters. 0.707 for the dictionary, 0.667 for the LLM, and part of that gap came from my label list. The LLM pulls ahead only on unfamiliar terms, so sending it just those gave 0.750.||Stare akta zgonów przypisane do rozdziałów ICD. Słownik 0,707, LLM 0,667, przy czym część różnicy wynikała z mojej listy etykiet. LLM wygrywa tylko na nieznanych terminach. Kiedy dostał tylko je, wyszło 0,750.}} <a href="https://doi.org/10.5281/zenodo.24834490">Preprint</a></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/yadav-husain-dependency-length">{{The baseline picks the winner||Zwycięzcę wybiera punkt odniesienia}}</a></h3>
-      <p>{{A published linguistics result, re-run on 26 treebanks. Two measures disagree in all 26 against a weak baseline and in 6 against a strong one.||Opublikowany wynik z językoznawstwa, powtórzony na 26 korpusach. Przy słabym punkcie odniesienia dwie miary przeczą sobie we wszystkich 26, przy mocnym w 6.}}</p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/record-linkage-commercial">{{Same name, different person||To samo nazwisko, inna osoba}}</a></h3>
-      <p>{{Matching people across Icelandic censuses. A hand-written rule scored 0.905 AUC, the LLM 0.816. On a later, cleaner set they tied. On clean, structured fields, use a rule.||Dopasowywanie osób w islandzkich spisach ludności. Ręcznie napisana reguła 0,905 AUC, LLM 0,816. Na późniejszym, czystszym zbiorze był remis. Na czystych, uporządkowanych polach wystarczy reguła.}}</p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/copyguard">{{Almeida, not Almelda||Almeida, nie Almelda}}</a></h3>
-      <p>{{Limits a model to text that exists in the document while it copies a field. In 2,901 outputs nothing was invented. Most of the errors it stopped came back as the wrong piece of the document.||Kiedy model przepisuje pole z dokumentu, może użyć tylko tekstu, który w nim jest. W 2901 wynikach niczego nie zmyślił. Większość zatrzymanych błędów wróciła jako niewłaściwy fragment dokumentu.}}</p>
-    </li>
-    <li>
-      <h3><a href="https://th00masml.github.io/knowledge-map/">{{Knowledge map||Mapa wiedzy}}</a></h3>
-      <p>{{Paste a repository or an error and get a map of what was found and what to do about it. Runs in the browser, fixed rules, no AI. <a href="https://github.com/th00masml/knowledge-map">Code</a>||Wklejasz repozytorium albo błąd i dostajesz mapę: co znaleziono i co z tym zrobić. Działa w przeglądarce, na stałych regułach, bez AI. <a href="https://github.com/th00masml/knowledge-map">Kod</a>}}</p>
-    </li>
-  </ul>
-
-  <section class="contact">
-    <h2>{{Contact||Kontakt}}</h2>
-    <div class="text">
-      <p>{{If your LLM system is slow or gives wrong answers, write to me.||Jeśli Twój system LLM działa wolno albo podaje błędne odpowiedzi, napisz do mnie.}}</p>
-      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="card.html">{{Business card||Wizytówka}}</a></p>
-    </div>
-  </section>
+  </div>
+  <h2>{{Experience||Doświadczenie}}.</h2>
+  <div class="about">
+    <dl>
+      <div><dt>{{2026, now||2026, teraz}}</dt><dd><b>Senior GenAI Engineer</b>{{, for a manufacturer. The AI layer of a new platform on AWS, in a team of eight.||, dla producenta. Warstwa AI nowej platformy na AWS, w ośmioosobowym zespole.}}</dd></div>
+      <div><dt>2023–2026</dt><dd><b>Onwelo</b>{{. Tech lead and AI architect on close to thirty projects.||. Tech lead i architekt AI w blisko trzydziestu projektach.}}</dd></div>
+      <div><dt>2022–2023</dt><dd><b>Capgemini</b>{{. NLP and data engineering on Azure.||. NLP i inżynieria danych na Azure.}}</dd></div>
+      <div><dt>2019–2022</dt><dd><b>UBS</b>{{. Data scientist, then lead. NLP on financial documents.||. Data scientist, potem lead. NLP na dokumentach finansowych.}}</dd></div>
+      <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>{{. Data operations.||. Operacje na danych.}}</dd></div>
+    </dl>
+    <p>{{PhD from the Jagiellonian University, on generative AI and big data in the empirical sciences. Before that, philosophy and non-classical logics at the University of Warsaw.||Doktorat na Uniwersytecie Jagiellońskim, o generatywnej AI i big data w naukach empirycznych. Wcześniej filozofia i logiki nieklasyczne na Uniwersytecie Warszawskim.}}</p>
+    <p>{{Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I’m a co-author of the updated paper.||Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu.}}</p>
+  </div>
+  <h2>{{About||O mnie}}.</h2>
+  <div class="about">
+    <p>{{I build LLM systems for companies, and most of my time goes into finding out where they're wrong.||Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.}}</p>
+    <p>{{Ten years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it's agents and text-to-SQL on AWS for a manufacturer.||Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.}}</p>
+    <p>{{Most of what I build belongs to clients, so the code isn't here. What is here is side work, usually something I wanted to check and couldn't check at work. When a result came out negative, I left it in.||Większość tego, co buduję, należy do klientów, więc kodu tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.}}</p>
+    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
+  </div>
 </main>
-<script src="{{||../}}check.js"></script>
 </body>
 </html>

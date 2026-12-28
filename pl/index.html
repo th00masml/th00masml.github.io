@@ -7,144 +7,77 @@
 <meta name="description" content="Senior AI Engineer. Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.">
 <meta property="og:title" content="Bartłomiej Nawara, PhD. Senior AI Engineer">
 <meta property="og:description" content="Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.">
-<meta property="og:image" content="https://th00masml.github.io/assets/share.png">
+<meta property="og:image" content="https://th00masml.github.io/assets/panel.jpg">
 <meta property="og:url" content="https://th00masml.github.io/pl/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://th00masml.github.io/pl/">
 <link rel="alternate" hreflang="en" href="https://th00masml.github.io/">
 <link rel="alternate" hreflang="pl" href="https://th00masml.github.io/pl/">
 <link rel="icon" href="../assets/avatar.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../index.css">
 </head>
 <body>
-<!-- Photo: Unsplash. -->
-<header class="top">
-  <div class="intro">
-    <p class="bar"><span>Bartłomiej Nawara, PhD</span> <a href="../index.html" hreflang="en" lang="en">English</a></p>
-    <div>
-      <h1>Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.</h1>
-      <p>Senior AI Engineer, zdalnie z Polski. Agenci, RAG i text-to-SQL.</p>
-      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a> <a href="https://github.com/th00masml">GitHub</a></p>
-    </div>
+<!-- Layout based on gitfolio (GPL-3.0), https://github.com/imfunniee/gitfolio. Panel photo: Unsplash. -->
+<header id="profile">
+  <div>
+    <h1>Bartłomiej Nawara, PhD</h1>
+    <p class="role">Senior AI Engineer. Agenci LLM, RAG i text-to-SQL na AWS. Sprawdzam, gdzie się psują.</p>
+    <p class="mono">Zdalnie z Polski</p>
+    <nav>
+      <a href="https://github.com/th00masml">GitHub</a>
+      <a href="https://www.linkedin.com/in/bart%C5%82omiej-nawara-phd">LinkedIn</a>
+      <a href="mailto:barteknawara@gmail.com">Email</a>
+      <a href="card.html">Wizytówka</a>
+      <a href="../index.html" hreflang="en" lang="en">English</a>
+    </nav>
   </div>
-  <div class="photo"></div>
 </header>
-
 <main>
-  <section>
-    <h2>Praca</h2>
-    <div class="text">
-      <p>Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.</p>
-      <p>Skłonić model do odpowiedzi jest łatwo. Żeby pokazać go klientowi, trzeba mieć testy z prawdziwych przypadków i wgląd w to, co naprawdę stało się na produkcji. Tę drugą połowę lubię najbardziej.</p>
-      <ul>
-        <li>Najpierw powstaje najmniejsza rzecz, której może dotknąć prawdziwy użytkownik.</li>
-        <li>Najpierw testy, dopiero potem sprytny prompt.</li>
-        <li>Jeśli słownik wygrywa z LLM, na produkcję idzie słownik.</li>
-        <li>Czas odpowiedzi mierzę od początku do końca. Jedna funkcja zeszła tak z trzydziestu sekund do czterech.</li>
-        <li>Każde wydanie da się wyłączyć.</li>
-      </ul>
-      <p>Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI. Do śledzenia wywołań Langfuse.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Dla klientów</h2>
-    <div class="text">
+  <h2>Projekty.</h2>
+  <div class="projects">
+    <a href="https://github.com/th00masml/agent-reliability-guards"><img src="../assets/agent-reliability-guards-dark.svg" width="416" height="250" alt="agent-reliability-guards. Agent powiedział, że gotowe. Fałszywy sukces w 200 z 200 uruchomień bez kontroli, w 50 z 200 z kontrolą."></a>
+    <a href="https://github.com/th00masml/rag-claim-gate"><img src="../assets/rag-claim-gate-dark.svg" width="416" height="250" alt="rag-claim-gate. Porównuje odpowiedź RAG z jej źródłami. Zgłasza 1000.51, gdy w źródle jest 1000.50."></a>
+    <a href="https://github.com/th00masml/cause-of-death-coding"><img src="../assets/cause-of-death-coding-dark.svg" width="416" height="250" alt="cause-of-death-coding. Słownik wygrał z LLM na 300 rekordach, 0,707 do 0,667."></a>
+    <a href="https://github.com/th00masml/yadav-husain-dependency-length"><img src="../assets/yadav-husain-dependency-length-dark.svg" width="416" height="250" alt="yadav-husain-dependency-length. Dwie miary przeczą sobie w 26 z 26 korpusów przy słabym punkcie odniesienia, w 6 z 26 przy mocnym."></a>
+  </div>
+  <h2>Dla klientów.</h2>
+  <div class="clients">
+    <div>
       <h3>Text-to-SQL dla producenta</h3>
       <p>Agent na AWS, który odpowiada na pytania z danych produkcyjnych. Pierwszą działającą wersję zbudowałem sam, a klient pokazuje ją teraz na wewnętrznych spotkaniach. Wariant produkcyjny wybrałem, mierząc trafność, czas i koszt na modelach otwartych.</p>
+    </div>
+    <div>
       <h3>Agent, który zakłada zgłoszenia</h3>
       <p>Agent w LangGraph, który wysyła zgłoszenia do działającego firmowego ServiceNow. Sprawdza formularz, ustala, które pola zależą od innych, i dopasowuje odpowiedzi do pól.</p>
+    </div>
+    <div>
       <h3>Nietypowe zapisy w SAP</h3>
       <p>Wykrywa anomalie w zapisach księgowych. Klasyczne ML razem z klasyfikacją LLM na AWS Bedrock.</p>
+    </div>
+    <div>
       <h3>Części urządzeń medycznych</h3>
       <p>Sześciu agentów na AWS, którzy analizują części sprzętu medycznego, na przykład rezonansu magnetycznego.</p>
     </div>
-  </section>
-
-  <section>
-    <h2>Doświadczenie</h2>
-    <div class="text">
-      <dl>
-        <div><dt>2026, teraz</dt><dd><b>Senior GenAI Engineer</b>, dla producenta. Warstwa AI nowej platformy na AWS, w ośmioosobowym zespole.</dd></div>
-        <div><dt>2023–2026</dt><dd><b>Onwelo</b>. Tech lead i architekt AI w blisko trzydziestu projektach.</dd></div>
-        <div><dt>2022–2023</dt><dd><b>Capgemini</b>. NLP i inżynieria danych na Azure.</dd></div>
-        <div><dt>2019–2022</dt><dd><b>UBS</b>. Data scientist, potem lead. NLP na dokumentach finansowych.</dd></div>
-        <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>. Operacje na danych.</dd></div>
-      </dl>
-      <p>Doktorat na Uniwersytecie Jagiellońskim, o generatywnej AI i big data w naukach empirycznych. Wcześniej filozofia i logiki nieklasyczne na Uniwersytecie Warszawskim.</p>
-      <p>Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projekty własne</h2>
-    <div class="text">
-      <p>Większość tego, co buduję, należy do klientów, więc kodu tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.</p>
-    </div>
-  </section>
-
-  <article class="lead">
-    <div class="text">
-      <h3><a href="https://github.com/th00masml/agent-reliability-guards">Agent powiedział, że gotowe</a></h3>
-      <p>API kalendarza zmienia się bez ostrzeżenia i nadal odpowiada OK. Agent melduje, że spotkanie jest umówione, a nikt nie został zaproszony. Między agentem a API postawiłem kontrolę, która odczytuje zapisane wydarzenie i porównuje je z poleceniem.</p>
-      <p>Zmienionej wartości domyślnej nie widzi, bo zapisane wydarzenie zgadza się z wywołaniem. Poza tym tylko zgłasza błąd. Nie naprawia go.</p>
-    </div>
-    <table>
-      <caption>Fałszywe „gotowe” na 50 uruchomień</caption>
-      <thead><tr><th scope="col">Co się zmieniło</th><th scope="col">Bez kontroli</th><th scope="col">Z kontrolą</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Nazwa pola</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">Typ pola</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">Znaczenie godziny startu</th><td class="bad">50</td><td>0</td></tr>
-        <tr><th scope="row">Wartość domyślna</th><td class="bad">50</td><td class="bad">50</td></tr>
-      </tbody>
-    </table>
-  </article>
-
-  <article class="lead">
-    <div class="text">
-      <h3><a href="https://github.com/th00masml/rag-claim-gate">Jedna cyfra obok, a przypis się zgadza</a></h3>
-      <p>Odpowiedź może powołać się na właściwy raport i podać złą liczbę. Ta biblioteka porównuje liczby, daty i kody z odpowiedzi ze źródłami, zanim zobaczy je użytkownik. Rdzeń nie wywołuje LLM. Na razie zmierzona tylko na 60 syntetycznych przypadkach.</p>
-    </div>
-    <div class="check">
-      <p>Źródło<br><b id="source">Przychód na dzień 2025-12-31 to 1000,50.</b></p>
-      <label for="answer">Odpowiedź (możesz ją zmienić)</label>
-      <input id="answer" autocomplete="off" value="Przychód na dzień 31.12.2025 to 1000,51.">
-      <p id="verdict" role="status" data-pass="Wszystkie liczby są w źródle." data-fail="Nie ma w źródle:" data-none="Brak liczb do sprawdzenia."></p>
-    </div>
-  </article>
-
-  <ul class="rest">
-    <li>
-      <h3><a href="https://github.com/th00masml/cause-of-death-coding">Słownik wygrał z LLM</a></h3>
-      <p>Stare akta zgonów przypisane do rozdziałów ICD. Słownik 0,707, LLM 0,667, przy czym część różnicy wynikała z mojej listy etykiet. LLM wygrywa tylko na nieznanych terminach. Kiedy dostał tylko je, wyszło 0,750. <a href="https://doi.org/10.5281/zenodo.24834490">Preprint</a></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/yadav-husain-dependency-length">Zwycięzcę wybiera punkt odniesienia</a></h3>
-      <p>Opublikowany wynik z językoznawstwa, powtórzony na 26 korpusach. Przy słabym punkcie odniesienia dwie miary przeczą sobie we wszystkich 26, przy mocnym w 6.</p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/record-linkage-commercial">To samo nazwisko, inna osoba</a></h3>
-      <p>Dopasowywanie osób w islandzkich spisach ludności. Ręcznie napisana reguła 0,905 AUC, LLM 0,816. Na późniejszym, czystszym zbiorze był remis. Na czystych, uporządkowanych polach wystarczy reguła.</p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/th00masml/copyguard">Almeida, nie Almelda</a></h3>
-      <p>Kiedy model przepisuje pole z dokumentu, może użyć tylko tekstu, który w nim jest. W 2901 wynikach niczego nie zmyślił. Większość zatrzymanych błędów wróciła jako niewłaściwy fragment dokumentu.</p>
-    </li>
-    <li>
-      <h3><a href="https://th00masml.github.io/knowledge-map/">Mapa wiedzy</a></h3>
-      <p>Wklejasz repozytorium albo błąd i dostajesz mapę: co znaleziono i co z tym zrobić. Działa w przeglądarce, na stałych regułach, bez AI. <a href="https://github.com/th00masml/knowledge-map">Kod</a></p>
-    </li>
-  </ul>
-
-  <section class="contact">
-    <h2>Kontakt</h2>
-    <div class="text">
-      <p>Jeśli Twój system LLM działa wolno albo podaje błędne odpowiedzi, napisz do mnie.</p>
-      <p class="links"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a> <a href="card.html">Wizytówka</a></p>
-    </div>
-  </section>
+  </div>
+  <h2>Doświadczenie.</h2>
+  <div class="about">
+    <dl>
+      <div><dt>2026, teraz</dt><dd><b>Senior GenAI Engineer</b>, dla producenta. Warstwa AI nowej platformy na AWS, w ośmioosobowym zespole.</dd></div>
+      <div><dt>2023–2026</dt><dd><b>Onwelo</b>. Tech lead i architekt AI w blisko trzydziestu projektach.</dd></div>
+      <div><dt>2022–2023</dt><dd><b>Capgemini</b>. NLP i inżynieria danych na Azure.</dd></div>
+      <div><dt>2019–2022</dt><dd><b>UBS</b>. Data scientist, potem lead. NLP na dokumentach finansowych.</dd></div>
+      <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>. Operacje na danych.</dd></div>
+    </dl>
+    <p>Doktorat na Uniwersytecie Jagiellońskim, o generatywnej AI i big data w naukach empirycznych. Wcześniej filozofia i logiki nieklasyczne na Uniwersytecie Warszawskim.</p>
+    <p>Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu.</p>
+  </div>
+  <h2>O mnie.</h2>
+  <div class="about">
+    <p>Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.</p>
+    <p>Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.</p>
+    <p>Większość tego, co buduję, należy do klientów, więc kodu tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.</p>
+    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
+  </div>
 </main>
-<script src="../check.js"></script>
 </body>
 </html>
