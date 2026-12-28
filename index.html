@@ -59,24 +59,88 @@
       <p>Six agents on AWS that analyse parts of medical equipment, MRI components for example.</p>
     </div>
   </div>
+  <h2>How I work.</h2>
+  <div class="about">
+    <dl>
+      <div><dt>First</dt><dd>I check whether you need an LLM at all, and which kind: search over documents, an agent, or a tuned model. We agree what counts as a good answer before anything gets built.</dd></div>
+      <div><dt>Tests</dt><dd>I build a test set from real cases. From then on every change has a number next to it.</dd></div>
+      <div><dt>First version</dt><dd>The smallest thing a real user can touch. It shows early whether the idea works.</dd></div>
+      <div><dt>Choice</dt><dd>I compare models on accuracy, response time and cost. If a dictionary beats the LLM, the dictionary ships. One feature went from thirty seconds to four.</dd></div>
+      <div><dt>Production</dt><dd>Traces of every call, versioned prompts, automatic tests. Every release has an off switch.</dd></div>
+    </dl>
+  </div>
+  <h2>Rare skills.</h2>
+  <div class="clients">
+    <div>
+      <h3>Catching a model that guesses</h3>
+      <p>A model's own token probabilities show where it is unsure. I used them to detect hallucinations in a production system, then fine-tuned the model on the cases it got wrong.</p>
+    </div>
+    <div>
+      <h3>Blocking errors while it writes</h3>
+      <p>I can limit what a model is able to output. In <a href="https://github.com/th00masml/copyguard">CopyGuard</a> a field copied from a document can only contain text that is in the document. It can still pick the wrong passage, so I test for that too.</p>
+    </div>
+    <div>
+      <h3>Formal logic</h3>
+      <p>I studied non-classical logics and use them on models. Where a rule can be written down exactly, a solver (Z3) checks the output instead of another LLM.</p>
+    </div>
+    <div>
+      <h3>Models on your own hardware</h3>
+      <p>Open models such as Qwen, Llama and Mistral: fine-tuning with LoRA and QLoRA, quantization, running on a single GPU. Useful when data can't leave the company.</p>
+    </div>
+    <div>
+      <h3>EU rules, read by an engineer</h3>
+      <p>I've advised clients on the EU AI Act. For the Cyber Resilience Act I turned Annexes I and II into a machine-readable catalogue for automated checks.</p>
+    </div>
+    <div>
+      <h3>Agents inside company systems</h3>
+      <p>MCP servers and clients that give agents one standard way into internal tools, APIs and data. Search that combines meaning, keywords and links between documents.</p>
+    </div>
+  </div>
   <h2>Experience.</h2>
   <div class="about">
     <dl>
       <div><dt>2026, now</dt><dd><b>Senior GenAI Engineer</b>, for a manufacturer. The AI layer of a new platform on AWS, in a team of eight.</dd></div>
-      <div><dt>2023–2026</dt><dd><b>Onwelo</b>. Tech lead and AI architect on close to thirty projects.</dd></div>
+      <div><dt>2023–2026</dt><dd><b>Onwelo</b>. Tech lead and AI architect on close to thirty projects, from the first client conversation to production. I also mentored ML engineers.</dd></div>
       <div><dt>2022–2023</dt><dd><b>Capgemini</b>. NLP and data engineering on Azure.</dd></div>
-      <div><dt>2019–2022</dt><dd><b>UBS</b>. Data scientist, then lead. NLP on financial documents.</dd></div>
+      <div><dt>2019–2022</dt><dd><b>UBS</b>. Data scientist, then lead. NLP on financial documents in a regulated bank.</dd></div>
       <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>. Data operations.</dd></div>
     </dl>
     <p>PhD from the Jagiellonian University, on generative AI and big data in the empirical sciences. Before that, philosophy and non-classical logics at the University of Warsaw.</p>
-    <p>Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I’m a co-author of the updated paper.</p>
+    <p>Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I'm a co-author of the updated paper. I also co-edit warsaw.ai.news.</p>
+  </div>
+  <h2>More side work.</h2>
+  <div class="clients">
+    <div>
+      <h3><a href="https://github.com/th00masml/record-linkage-commercial">Same name, different person</a></h3>
+      <p>Matching people across Icelandic censuses. A hand-written rule scored 0.905 AUC, the LLM 0.816. On a later, cleaner set they tied. On clean, structured fields, use a rule.</p>
+    </div>
+    <div>
+      <h3><a href="https://github.com/th00masml/copyguard">Almeida, not Almelda</a></h3>
+      <p>Limits a model to text that exists in the document while it copies a field. In 2,901 outputs nothing was invented. Most of the errors it stopped came back as the wrong piece of the document.</p>
+    </div>
+    <div>
+      <h3><a href="https://th00masml.github.io/knowledge-map/">Knowledge map</a></h3>
+      <p>Paste a repository or an error and get a map of what was found and what to do about it. Runs in the browser, fixed rules, no AI. <a href="https://github.com/th00masml/knowledge-map">Code</a></p>
+    </div>
   </div>
   <h2>About.</h2>
   <div class="about">
     <p>I build LLM systems for companies, and most of my time goes into finding out where they're wrong.</p>
     <p>Ten years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it's agents and text-to-SQL on AWS for a manufacturer.</p>
     <p>Most of what I build belongs to clients, so the code isn't here. What is here is side work, usually something I wanted to check and couldn't check at work. When a result came out negative, I left it in.</p>
-    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
+    <p class="mono">Python, LangGraph, LangChain, LlamaIndex, FastAPI, SQL, AWS Bedrock, Azure OpenAI, MCP, pgvector, Qdrant, Pinecone, Langfuse, LangSmith, Docker, Kubernetes</p>
+  </div>
+  <h2>When to write to me.</h2>
+  <div class="about">
+    <ul>
+      <li>Your system gives wrong answers and nobody can say which ones.</li>
+      <li>It's right, but people wait too long for it.</li>
+      <li>The demo went well and the thing still isn't in production.</li>
+      <li>You have an idea and want to know if it needs an LLM before you pay for one.</li>
+      <li>Your data can't go to an outside model.</li>
+    </ul>
+    <p>I work remotely, on B2B terms, in Polish or English.</p>
+    <p class="mail"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a></p>
   </div>
 </main>
 </body>

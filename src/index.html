@@ -59,24 +59,88 @@
       <p>{{Six agents on AWS that analyse parts of medical equipment, MRI components for example.||Sześciu agentów na AWS, którzy analizują części sprzętu medycznego, na przykład rezonansu magnetycznego.}}</p>
     </div>
   </div>
+  <h2>{{How I work||Jak pracuję}}.</h2>
+  <div class="about">
+    <dl>
+      <div><dt>{{First||Najpierw}}</dt><dd>{{I check whether you need an LLM at all, and which kind: search over documents, an agent, or a tuned model. We agree what counts as a good answer before anything gets built.||Sprawdzam, czy LLM jest w ogóle potrzebny i w jakiej postaci: wyszukiwanie w dokumentach, agent czy dostrojony model. Zanim cokolwiek powstanie, ustalamy, co jest dobrą odpowiedzią.}}</dd></div>
+      <div><dt>{{Tests||Testy}}</dt><dd>{{I build a test set from real cases. From then on every change has a number next to it.||Buduję zestaw testów z prawdziwych przypadków. Od tej chwili przy każdej zmianie jest liczba.}}</dd></div>
+      <div><dt>{{First version||Pierwsza wersja}}</dt><dd>{{The smallest thing a real user can touch. It shows early whether the idea works.||Najmniejsza rzecz, której może dotknąć prawdziwy użytkownik. Szybko widać, czy pomysł działa.}}</dd></div>
+      <div><dt>{{Choice||Wybór}}</dt><dd>{{I compare models on accuracy, response time and cost. If a dictionary beats the LLM, the dictionary ships. One feature went from thirty seconds to four.||Porównuję modele pod kątem trafności, czasu odpowiedzi i kosztu. Jeśli słownik wygrywa z LLM, na produkcję idzie słownik. Jedna funkcja zeszła z trzydziestu sekund do czterech.}}</dd></div>
+      <div><dt>{{Production||Produkcja}}</dt><dd>{{Traces of every call, versioned prompts, automatic tests. Every release has an off switch.||Ślad każdego wywołania, wersje promptów, automatyczne testy. Każde wydanie da się wyłączyć.}}</dd></div>
+    </dl>
+  </div>
+  <h2>{{Rare skills||Rzadkie umiejętności}}.</h2>
+  <div class="clients">
+    <div>
+      <h3>{{Catching a model that guesses||Wykrywanie, że model zgaduje}}</h3>
+      <p>{{A model's own token probabilities show where it is unsure. I used them to detect hallucinations in a production system, then fine-tuned the model on the cases it got wrong.||Prawdopodobieństwa tokenów pokazują, gdzie model jest niepewny. Na tej podstawie wykrywałem halucynacje w systemie produkcyjnym, a potem dostroiłem model na przypadkach, w których się mylił.}}</p>
+    </div>
+    <div>
+      <h3>{{Blocking errors while it writes||Blokowanie błędów w trakcie pisania}}</h3>
+      <p>{{I can limit what a model is able to output. In <a href="https://github.com/th00masml/copyguard">CopyGuard</a> a field copied from a document can only contain text that is in the document. It can still pick the wrong passage, so I test for that too.||Potrafię ograniczyć to, co model w ogóle może napisać. W <a href="https://github.com/th00masml/copyguard">CopyGuardzie</a> pole przepisane z dokumentu może zawierać tylko tekst, który w nim jest. Model nadal może wybrać zły fragment, więc to też testuję.}}</p>
+    </div>
+    <div>
+      <h3>{{Formal logic||Logika formalna}}</h3>
+      <p>{{I studied non-classical logics and use them on models. Where a rule can be written down exactly, a solver (Z3) checks the output instead of another LLM.||Studiowałem logiki nieklasyczne i używam ich do sprawdzania modeli. Tam, gdzie regułę da się dokładnie zapisać, wynik sprawdza solver (Z3), a nie kolejny LLM.}}</p>
+    </div>
+    <div>
+      <h3>{{Models on your own hardware||Modele na własnym sprzęcie}}</h3>
+      <p>{{Open models such as Qwen, Llama and Mistral: fine-tuning with LoRA and QLoRA, quantization, running on a single GPU. Useful when data can't leave the company.||Otwarte modele, takie jak Qwen, Llama i Mistral: dostrajanie LoRA i QLoRA, kwantyzacja, praca na jednej karcie GPU. Przydaje się, gdy dane nie mogą opuścić firmy.}}</p>
+    </div>
+    <div>
+      <h3>{{EU rules, read by an engineer||Unijne przepisy okiem inżyniera}}</h3>
+      <p>{{I've advised clients on the EU AI Act. For the Cyber Resilience Act I turned Annexes I and II into a machine-readable catalogue for automated checks.||Doradzałem klientom w sprawie AI Act. Z załączników I i II do Cyber Resilience Act zrobiłem katalog, który czyta maszyna i który pozwala automatycznie sprawdzać zgodność.}}</p>
+    </div>
+    <div>
+      <h3>{{Agents inside company systems||Agenci w systemach firmy}}</h3>
+      <p>{{MCP servers and clients that give agents one standard way into internal tools, APIs and data. Search that combines meaning, keywords and links between documents.||Serwery i klienty MCP, przez które agenci w jeden standardowy sposób sięgają do wewnętrznych narzędzi, API i danych. Wyszukiwanie, które łączy znaczenie, słowa kluczowe i powiązania między dokumentami.}}</p>
+    </div>
+  </div>
   <h2>{{Experience||Doświadczenie}}.</h2>
   <div class="about">
     <dl>
       <div><dt>{{2026, now||2026, teraz}}</dt><dd><b>Senior GenAI Engineer</b>{{, for a manufacturer. The AI layer of a new platform on AWS, in a team of eight.||, dla producenta. Warstwa AI nowej platformy na AWS, w ośmioosobowym zespole.}}</dd></div>
-      <div><dt>2023–2026</dt><dd><b>Onwelo</b>{{. Tech lead and AI architect on close to thirty projects.||. Tech lead i architekt AI w blisko trzydziestu projektach.}}</dd></div>
+      <div><dt>2023–2026</dt><dd><b>Onwelo</b>{{. Tech lead and AI architect on close to thirty projects, from the first client conversation to production. I also mentored ML engineers.||. Tech lead i architekt AI w blisko trzydziestu projektach, od pierwszej rozmowy z klientem do produkcji. Byłem też mentorem inżynierów ML.}}</dd></div>
       <div><dt>2022–2023</dt><dd><b>Capgemini</b>{{. NLP and data engineering on Azure.||. NLP i inżynieria danych na Azure.}}</dd></div>
-      <div><dt>2019–2022</dt><dd><b>UBS</b>{{. Data scientist, then lead. NLP on financial documents.||. Data scientist, potem lead. NLP na dokumentach finansowych.}}</dd></div>
+      <div><dt>2019–2022</dt><dd><b>UBS</b>{{. Data scientist, then lead. NLP on financial documents in a regulated bank.||. Data scientist, potem lead. NLP na dokumentach finansowych w regulowanym banku.}}</dd></div>
       <div><dt>2018–2019</dt><dd><b>Hitachi Vantara</b>{{. Data operations.||. Operacje na danych.}}</dd></div>
     </dl>
     <p>{{PhD from the Jagiellonian University, on generative AI and big data in the empirical sciences. Before that, philosophy and non-classical logics at the University of Warsaw.||Doktorat na Uniwersytecie Jagiellońskim, o generatywnej AI i big data w naukach empirycznych. Wcześniej filozofia i logiki nieklasyczne na Uniwersytecie Warszawskim.}}</p>
-    <p>{{Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I’m a co-author of the updated paper.||Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu.}}</p>
+    <p>{{Four peer-reviewed papers. I also <a href="https://github.com/th00masml/ice-id-label-audit">audited a public benchmark</a> and found errors in its labels. Its author confirmed them, and I'm a co-author of the updated paper. I also co-edit warsaw.ai.news.||Cztery recenzowane publikacje. Zrobiłem też <a href="https://github.com/th00masml/ice-id-label-audit">audyt publicznego benchmarku</a> i znalazłem błędy w etykietach. Autor je potwierdził, a ja jestem współautorem poprawionego artykułu. Współredaguję też warsaw.ai.news.}}</p>
+  </div>
+  <h2>{{More side work||Inne projekty}}.</h2>
+  <div class="clients">
+    <div>
+      <h3><a href="https://github.com/th00masml/record-linkage-commercial">{{Same name, different person||To samo nazwisko, inna osoba}}</a></h3>
+      <p>{{Matching people across Icelandic censuses. A hand-written rule scored 0.905 AUC, the LLM 0.816. On a later, cleaner set they tied. On clean, structured fields, use a rule.||Dopasowywanie osób w islandzkich spisach ludności. Ręcznie napisana reguła 0,905 AUC, LLM 0,816. Na późniejszym, czystszym zbiorze był remis. Na czystych, uporządkowanych polach wystarczy reguła.}}</p>
+    </div>
+    <div>
+      <h3><a href="https://github.com/th00masml/copyguard">{{Almeida, not Almelda||Almeida, nie Almelda}}</a></h3>
+      <p>{{Limits a model to text that exists in the document while it copies a field. In 2,901 outputs nothing was invented. Most of the errors it stopped came back as the wrong piece of the document.||Kiedy model przepisuje pole z dokumentu, może użyć tylko tekstu, który w nim jest. W 2901 wynikach niczego nie zmyślił. Większość zatrzymanych błędów wróciła jako niewłaściwy fragment dokumentu.}}</p>
+    </div>
+    <div>
+      <h3><a href="https://th00masml.github.io/knowledge-map/">{{Knowledge map||Mapa wiedzy}}</a></h3>
+      <p>{{Paste a repository or an error and get a map of what was found and what to do about it. Runs in the browser, fixed rules, no AI. <a href="https://github.com/th00masml/knowledge-map">Code</a>||Wklejasz repozytorium albo błąd i dostajesz mapę: co znaleziono i co z tym zrobić. Działa w przeglądarce, na stałych regułach, bez AI. <a href="https://github.com/th00masml/knowledge-map">Kod</a>}}</p>
+    </div>
   </div>
   <h2>{{About||O mnie}}.</h2>
   <div class="about">
     <p>{{I build LLM systems for companies, and most of my time goes into finding out where they're wrong.||Buduję systemy LLM dla firm, a najwięcej czasu zajmuje mi szukanie, gdzie się mylą.}}</p>
     <p>{{Ten years in commercial ML. Banking first, NLP on financial documents back when BERT was new. Then consulting, close to thirty client projects. These days it's agents and text-to-SQL on AWS for a manufacturer.||Dziesięć lat w komercyjnym ML. Najpierw bankowość i NLP na dokumentach finansowych, kiedy BERT był nowością. Potem konsulting, blisko trzydzieści projektów dla klientów. Teraz agenci i text-to-SQL na AWS dla producenta.}}</p>
     <p>{{Most of what I build belongs to clients, so the code isn't here. What is here is side work, usually something I wanted to check and couldn't check at work. When a result came out negative, I left it in.||Większość tego, co buduję, należy do klientów, więc kodu tu nie ma. Są za to projekty własne, zwykle coś, co chciałem sprawdzić, a w pracy nie mogłem. Kiedy wynik wyszedł negatywny, zostawiłem go.}}</p>
-    <p class="mono">Python, LangGraph, FastAPI, AWS Bedrock, Azure OpenAI, Langfuse</p>
+    <p class="mono">Python, LangGraph, LangChain, LlamaIndex, FastAPI, SQL, AWS Bedrock, Azure OpenAI, MCP, pgvector, Qdrant, Pinecone, Langfuse, LangSmith, Docker, Kubernetes</p>
+  </div>
+  <h2>{{When to write to me||Kiedy do mnie napisać}}.</h2>
+  <div class="about">
+    <ul>
+      <li>{{Your system gives wrong answers and nobody can say which ones.||System podaje błędne odpowiedzi i nikt nie wie które.}}</li>
+      <li>{{It's right, but people wait too long for it.||Odpowiada dobrze, ale ludzie za długo czekają.}}</li>
+      <li>{{The demo went well and the thing still isn't in production.||Demo się udało, a rozwiązanie dalej nie jest na produkcji.}}</li>
+      <li>{{You have an idea and want to know if it needs an LLM before you pay for one.||Masz pomysł i chcesz wiedzieć, czy potrzebuje LLM, zanim za niego zapłacisz.}}</li>
+      <li>{{Your data can't go to an outside model.||Twoje dane nie mogą trafić do zewnętrznego modelu.}}</li>
+    </ul>
+    <p>{{I work remotely, on B2B terms, in Polish or English.||Pracuję zdalnie, na B2B, po polsku i po angielsku.}}</p>
+    <p class="mail"><a href="mailto:barteknawara@gmail.com">barteknawara@gmail.com</a></p>
   </div>
 </main>
 </body>
